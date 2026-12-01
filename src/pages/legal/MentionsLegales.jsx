@@ -52,11 +52,11 @@ const MentionsLegales = () => (
             </li>
             <li>
               API (serveur applicatif) : <strong>Render Services, Inc.</strong>, 525 Brannan Street,
-              Suite 300, San Francisco, CA 94107, États-Unis — serveurs de la région de Francfort
-              (Allemagne) — render.com. Téléphone : <span className="legal-todo">[À COMPLÉTER]</span>
+              Suite 300, San Francisco, CA 94107, États-Unis — serveurs de la région de l’Oregon
+              (États-Unis) — render.com. Téléphone : <span className="legal-todo">[À COMPLÉTER]</span>
             </li>
             <li>
-              Base de données et photos : <strong>Supabase</strong>, région Union européenne —
+              Base de données et photos : <strong>Supabase</strong>, AWS région us-west-2 (Oregon, États-Unis) —
               supabase.com. Adresse et téléphone :{" "}
               <span className="legal-todo">[À COMPLÉTER — voir les conditions de Supabase]</span>
             </li>

@@ -199,11 +199,11 @@ const Confidentialite = () => (
             </li>
             <li>
               <strong>Render Services, Inc.</strong> (États-Unis) : hébergement de l’API (serveur
-              applicatif) dans sa région de Francfort (Allemagne).
+              applicatif) dans sa région de l’Oregon (États-Unis).
             </li>
             <li>
               <strong>Supabase</strong> : base de données PostgreSQL et stockage des photos des
-              annonces, dans une région de l’Union européenne pour la version mise en ligne.
+              annonces, hébergés aux États-Unis (AWS, région us-west-2, Oregon).
             </li>
             <li>
               <strong>CinetPay</strong> (Côte d’Ivoire) : prestataire de paiement Mobile Money,
@@ -223,14 +223,6 @@ const Confidentialite = () => (
               du message.
             </li>
           </ul>
-          {/* APRÈS MIGRATION vers la base UE (DEPLOY.md, étape 1) : retirer ce paragraphe sur us-west-2,
-              ainsi que la phrase correspondante de la section « Transferts hors UE ». */}
-          <p>
-            Version de démonstration actuelle : sa base de données Supabase est encore hébergée
-            aux États-Unis (AWS, région us-west-2). La version mise en ligne utilise une base
-            Supabase en région Union européenne ; les données de démonstration y sont transférées
-            lors de la mise en ligne.
-          </p>
           <p>
             Fournisseurs tiers uniquement si vous acceptez les traceurs non essentiels (Google) ou
             via chargement d’images / API carto (Unsplash, Nominatim).
@@ -240,12 +232,10 @@ const Confidentialite = () => (
         <section className="legal-section">
           <h2>4. Transferts hors UE</h2>
           <p>
-            Les données de la version mise en ligne sont stockées dans l’Union européenne (base
-            Supabase en région UE, API hébergée à Francfort). Certains prestataires sont toutefois
-            des sociétés établies aux États-Unis (Vercel, Render, Resend) ou diffusent le Site
-            depuis des serveurs situés hors de l’Union (réseau mondial de Vercel) : un accès ou un
-            traitement hors UE ne peut donc pas être exclu (assistance technique, journaux,
-            envoi des e-mails). Ces transferts éventuels reposent sur les garanties prévues par
+            Les données du Site sont stockées aux États-Unis (base Supabase et API Render en
+            région Oregon). Les prestataires concernés sont des sociétés établies aux États-Unis
+            (Vercel, Render, Supabase, Resend) ou diffusent le Site depuis des serveurs situés
+            hors de l’Union (réseau mondial de Vercel). Ces transferts reposent sur les garanties prévues par
             les accords de traitement des données de ces prestataires (clauses contractuelles
             types de la Commission européenne et, le cas échéant, Data Privacy Framework UE–États-Unis),
             dont l’éditeur vérifie l’applicabilité.

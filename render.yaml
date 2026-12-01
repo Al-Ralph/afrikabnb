@@ -10,7 +10,8 @@ services:
     rootDir: backend
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    region: frankfurt
+    # Même région que la base Supabase (AWS us-west-2, Oregon) : latence API ↔ base minimale.
+    region: oregon
     # Offre gratuite : le service s'endort après ~15 min sans trafic, le réveil prend ~50 s.
     plan: free
     healthCheckPath: /health

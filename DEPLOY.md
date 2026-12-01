@@ -6,7 +6,7 @@ Guide pas à pas, à suivre **dans l'ordre**. Architecture visée :
 Navigateur ──► Vercel (frontend React, https://<projet>.vercel.app)
                  │  /api/* et /health réécrits (même origine pour le navigateur)
                  ▼
-               Render (API Express, Docker, région Francfort, offre gratuite)
+               Render (API Express, Docker, région Oregon, offre gratuite)
                  │
                  ├──► Supabase UE (PostgreSQL + Storage « listing-images »)
                  └──► Resend (e-mails)
@@ -156,7 +156,7 @@ Fermer ensuite le terminal (les variables disparaissent avec lui).
 ## 3. Render (API)
 
 1. Render → **New → Blueprint** → choisir le dépôt GitHub → Render lit `render.yaml` et propose le
-   service `afrikabnb-api` (Docker, `backend/`, Francfort, offre gratuite, health check `/health`).
+   service `afrikabnb-api` (Docker, `backend/`, Oregon — même région que Supabase us-west-2 —, offre gratuite, health check `/health`).
 2. Render demande les variables marquées `sync: false` : les saisir (tableau ci-dessous).
    Le frontend n'existe pas encore : pour `CORS_ORIGIN` et `APP_URL`, mettre l'URL Vercel prévue,
    `https://<nom-du-projet-vercel>.vercel.app` (corrigée à l'étape 5 si besoin).
