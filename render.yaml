@@ -1,4 +1,4 @@
-# Blueprint Render de l'API AfrikaBnB (voir DEPLOY.md, étape 3).
+# Blueprint Render de l'API Afenyo (voir DEPLOY.md, étape 3).
 # Render → New → Blueprint → choisir ce dépôt : ce fichier crée le service web Docker.
 # Aucune valeur secrète ici : les variables `sync: false` sont demandées par Render à la création
 # du Blueprint (puis modifiables dans Service → Environment). Ne jamais les commiter.
@@ -61,7 +61,7 @@ services:
         sync: false
       - key: RESEND_API_KEY
         sync: false
-      # Ex. AfrikaBnB <no-reply@votre-domaine> (domaine vérifié dans Resend)
+      # Ex. Afenyo <no-reply@votre-domaine> (domaine vérifié dans Resend)
       - key: EMAIL_FROM
         sync: false
       # URL Vercel du frontend, ex. https://afrikabnb.vercel.app (sans / final)

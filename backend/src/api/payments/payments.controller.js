@@ -84,7 +84,7 @@ export function createPaymentsController({ settings, provider, db, appUrl }) {
         });
         res.type("html").send(`<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paiement simulé – AfrikaBnB</title></head>
+<title>Paiement simulé – Afenyo</title></head>
 <body style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#1d2b25;">
 <h1 style="font-size:22px;">Paiement simulé (développement)</h1>
 <p>Aucun paiement réel : cette page remplace le guichet CinetPay hors production.</p>

@@ -1,23 +1,11 @@
-/* Carte d'annonce : un bloc de couleur. Le lieu en grand, la photo, puis le logement et sa note. */
+/* Carte d'annonce. Le lieu en grand, la photo, puis le logement et sa note. */
 .property-card {
-  --card-bg: var(--color-surface);
-  --card-ink: var(--color-text);
   --card-head: 88px;
   position: relative;
   height: 100%;
-  background: var(--card-bg);
-  color: var(--card-ink);
-}
-
-/* Les blocs alternent vert, jaune et neutre d'une annonce à l'autre. */
-li:nth-child(4n + 1) > .property-card {
-  --card-bg: var(--color-togo-green);
-  --card-ink: #fff;
-}
-
-li:nth-child(4n + 3) > .property-card {
-  --card-bg: var(--color-togo-yellow);
-  --card-ink: var(--color-ink);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-border);
+  color: var(--color-text);
 }
 
 .property-card-link,
@@ -55,6 +43,7 @@ li:nth-child(4n + 3) > .property-card {
 
 .property-card-region {
   font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .property-card-image-wrap {
@@ -88,8 +77,8 @@ li:nth-child(4n + 3) > .property-card {
   bottom: 0;
   margin: 0;
   padding: var(--space-2) var(--space-4);
-  background: var(--color-togo-yellow);
-  color: var(--color-ink);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: var(--text-sm);
   line-height: 1.2;
 }
@@ -164,7 +153,7 @@ li:nth-child(4n + 3) > .property-card {
 
 .property-card-link:focus-visible,
 .property-card-favorite:focus-visible {
-  outline: 3px solid var(--card-ink);
+  outline: 3px solid var(--color-focus);
   outline-offset: -3px;
 }
 

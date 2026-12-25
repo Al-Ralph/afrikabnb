@@ -5,7 +5,7 @@ import { VitePWA } from "vite-plugin-pwa";
 // Backend Express en développement (remplace le "proxy" de Create React App).
 const API_TARGET = "http://localhost:4000";
 
-const BRAND_COLOR = "#006a4e";
+const BRAND_COLOR = "#00695a";
 
 // Requête GET anonyme vers l'API publique des annonces (jamais d'en-tête Authorization :
 // les réponses authentifiées ne sont pas mises en cache).
@@ -23,8 +23,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon.svg"],
       manifest: {
-        name: "AfrikaBnB",
-        short_name: "AfrikaBnB",
+        name: "Afenyo",
+        short_name: "Afenyo",
         description: "Découvrez et réservez des séjours en Afrique (démo).",
         lang: "fr",
         start_url: "/",

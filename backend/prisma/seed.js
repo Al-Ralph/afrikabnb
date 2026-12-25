@@ -23,7 +23,7 @@ const prisma = new PrismaClient();
 const DEMO_PASSWORD = "demo1234";
 
 const users = [
-  { key: "demo", email: "host@afrikabnb.com", name: "AfrikaBnB Demo", role: "HOST" },
+  { key: "demo", email: "host@afrikabnb.com", name: "Afenyo Demo", role: "HOST" },
   { key: "awa", email: "awa@afrikabnb.com", name: "Awa Diop", role: "HOST" },
   { key: "kofi", email: "kofi@afrikabnb.com", name: "Kofi Mensah", role: "GUEST" },
 ];
@@ -193,7 +193,7 @@ async function main() {
     await prisma.user.upsert({
       where: { email: ADMIN_EMAIL },
       update: { role: "ADMIN" },
-      create: { email: ADMIN_EMAIL, password: await bcrypt.hash(ADMIN_PASSWORD, 12), name: "Admin AfrikaBnB", role: "ADMIN" },
+      create: { email: ADMIN_EMAIL, password: await bcrypt.hash(ADMIN_PASSWORD, 12), name: "Admin Afenyo", role: "ADMIN" },
     });
   }
 

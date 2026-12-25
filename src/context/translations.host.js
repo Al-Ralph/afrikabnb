@@ -175,7 +175,7 @@ export const hostTranslations = {
       login: "Se connecter",
       loginText: "Connectez-vous avec un compte administrateur pour accéder à cet espace.",
       deniedTitle: "Accès réservé",
-      deniedText: "Cet espace est réservé aux administrateurs d’AfrikaBnB.",
+      deniedText: "Cet espace est réservé aux administrateurs d’Afenyo.",
       all: "Tous",
       searchButton: "Rechercher",
       tabs: {
@@ -430,7 +430,7 @@ export const hostTranslations = {
       login: "Log in",
       loginText: "Log in with an administrator account to access this area.",
       deniedTitle: "Restricted access",
-      deniedText: "This area is reserved for AfrikaBnB administrators.",
+      deniedText: "This area is reserved for Afenyo administrators.",
       all: "All",
       searchButton: "Search",
       tabs: {
@@ -684,7 +684,7 @@ export const hostTranslations = {
       login: "Iniciar sesión",
       loginText: "Inicia sesión con una cuenta de administrador para acceder a este espacio.",
       deniedTitle: "Acceso restringido",
-      deniedText: "Este espacio está reservado a los administradores de AfrikaBnB.",
+      deniedText: "Este espacio está reservado a los administradores de Afenyo.",
       all: "Todos",
       searchButton: "Buscar",
       tabs: {
@@ -938,7 +938,7 @@ export const hostTranslations = {
       login: "Anmelden",
       loginText: "Melden Sie sich mit einem Administratorkonto an, um diesen Bereich zu öffnen.",
       deniedTitle: "Zugang beschränkt",
-      deniedText: "Dieser Bereich ist den Administratoren von AfrikaBnB vorbehalten.",
+      deniedText: "Dieser Bereich ist den Administratoren von Afenyo vorbehalten.",
       all: "Alle",
       searchButton: "Suchen",
       tabs: {
@@ -1193,7 +1193,7 @@ export const hostTranslations = {
       login: "Iniciar sessão",
       loginText: "Inicie sessão com uma conta de administrador para aceder a este espaço.",
       deniedTitle: "Acesso reservado",
-      deniedText: "Este espaço está reservado aos administradores da AfrikaBnB.",
+      deniedText: "Este espaço está reservado aos administradores da Afenyo.",
       all: "Todos",
       searchButton: "Pesquisar",
       tabs: {

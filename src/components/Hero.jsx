@@ -23,7 +23,7 @@ const Line = () => (
   </span>
 );
 
-// Accueil : panneau jaune (titre et recherche, passée en enfant), photo de Lomé, bandeau « Woezon ».
+// Accueil : panneau vert (titre et recherche, passée en enfant), photo de Lomé, bandeau « Woezon ».
 const Hero = ({ children }) => {
   const { t } = useLanguage();
   const [photoFailed, setPhotoFailed] = useState(false);

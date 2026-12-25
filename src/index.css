@@ -1,6 +1,6 @@
 /* ==========================================================================
-   AfrikaBnB — design tokens (voir DESIGN.md)
-   Direction « Woezon » : vert, jaune, rouge et étoile blanche du drapeau togolais.
+   Afenyo — design tokens (voir DESIGN.md)
+   Direction « Woezon » : vert profond, bleu nuit et ambre, relevés sur les services en ligne togolais.
    Thème clair par défaut ; sombre via prefers-color-scheme ou data-theme
    (posé avant le rendu par le script inline de index.html).
    ========================================================================== */
@@ -9,37 +9,33 @@
   color-scheme: light;
 
   /* Surfaces */
-  --color-bg: #e8f2eb;
+  --color-bg: #f6f9f9;
   --color-surface: #ffffff;
-  --color-surface-2: #d8e8de;
-  --color-surface-3: #c5dacd;
+  --color-surface-2: #edf3f3;
+  --color-surface-3: #dde8e8;
   --color-overlay: rgba(9, 15, 13, 0.56);
 
   /* Texte */
-  --color-text: #0c1f17;
-  --color-text-muted: #3d5147;
-  --color-text-subtle: #4d6157;
-  --color-text-inverse: #f5f7f3;
+  --color-text: #0b2233;
+  --color-text-muted: #455a68;
+  --color-text-subtle: #566a77;
+  --color-text-inverse: #f6f9f9;
 
   /* Traits */
-  --color-border: #bcd2c4;
-  --color-border-strong: #5d766a;
+  --color-border: #d5e0e1;
+  --color-border-strong: #6f848e;
 
   /* Marque */
-  --color-primary: #006a4e;
-  --color-primary-hover: #00523c;
-  --color-primary-soft: #cfe6d9;
+  --color-primary: #00695a;
+  --color-primary-hover: #005247;
+  --color-primary-soft: #e0f0ec;
   --color-on-primary: #ffffff;
-  --color-accent-warm: #d21034;
-  /* Couleurs du drapeau togolais, fixes dans les deux thèmes (accueil, logo, prix, pied de page). */
-  --color-togo-green: #006a4e;
-  --color-togo-yellow: #ffce00;
-  --color-togo-red: #d21034;
-  --color-ink: #101512;
-  /* Bandes du drapeau, à poser sur un fond vert : jaune, vert, jaune, vert. */
-  --togo-stripes: repeating-linear-gradient(var(--color-togo-yellow) 0 25%, var(--color-togo-green) 25% 50%);
-  --togo-star: polygon(50.0% 0.0%, 61.2% 34.5%, 97.6% 34.5%, 68.2% 55.9%, 79.4% 90.5%, 50.0% 69.1%, 20.6% 90.5%, 31.8% 55.9%, 2.4% 34.5%, 38.8% 34.5%);
-  --color-focus: #006a4e;
+  /* Marque : un vert profond qui domine, un ambre par touches (voir DESIGN.md). */
+  --color-brand: #00695a;
+  --color-amber: #fcba21;
+  --color-ink: #0b2233;
+  --star: polygon(50.0% 0.0%, 61.2% 34.5%, 97.6% 34.5%, 68.2% 55.9%, 79.4% 90.5%, 50.0% 69.1%, 20.6% 90.5%, 31.8% 55.9%, 2.4% 34.5%, 38.8% 34.5%);
+  --color-focus: #00695a;
 
   /* États */
   --color-success-bg: #e3f1e8;
@@ -55,8 +51,8 @@
   --color-accent-hover: var(--color-primary-hover);
 
   /* Squelettes */
-  --skeleton-base: #d3e4d9;
-  --skeleton-shine: #e0ede5;
+  --skeleton-base: #e3ecec;
+  --skeleton-shine: #f0f5f5;
 
   /* Typographie — polices Google uniquement après consentement ;
      sinon pile système (Segoe UI Variable / SF Pro / Helvetica). */
@@ -121,23 +117,23 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #05241a;
-    --color-surface: #0a3527;
-    --color-surface-2: #114534;
-    --color-surface-3: #1a5641;
+    --color-bg: #0c1924;
+    --color-surface: #132634;
+    --color-surface-2: #1b3343;
+    --color-surface-3: #264355;
     --color-overlay: rgba(0, 0, 0, 0.66);
-    --color-text: #f1f8f4;
-    --color-text-muted: #b4cdc0;
-    --color-text-subtle: #97b3a5;
-    --color-text-inverse: #05241a;
-    --color-border: #1e5441;
-    --color-border-strong: #75998a;
-    --color-primary: #ffce00;
-    --color-primary-hover: #ffdf57;
-    --color-primary-soft: #1a5641;
-    --color-on-primary: #101512;
-    --color-accent-warm: #ff7387;
-    --color-focus: #ffce00;
+    --color-text: #eef5f6;
+    --color-text-muted: #afc2cb;
+    --color-text-subtle: #9bb0ba;
+    --color-text-inverse: #0c1924;
+    --color-border: #274252;
+    --color-border-strong: #7992a0;
+    --color-primary: #4cc9b0;
+    --color-primary-hover: #74d9c5;
+    --color-primary-soft: #143f42;
+    --color-on-primary: #06231f;
+    --color-brand: #0b5149;
+    --color-focus: #4cc9b0;
     --color-success-bg: #133022;
     --color-success-text: #8fd9ae;
     --color-warning-bg: #33280f;
@@ -145,8 +141,8 @@
     --color-danger: #f28b7f;
     --color-danger-bg: #3a1714;
     --color-danger-text: #f5a39a;
-    --skeleton-base: #0f4030;
-    --skeleton-shine: #185340;
+    --skeleton-base: #1b3343;
+    --skeleton-shine: #264355;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -155,23 +151,23 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #05241a;
-  --color-surface: #0a3527;
-  --color-surface-2: #114534;
-  --color-surface-3: #1a5641;
+  --color-bg: #0c1924;
+  --color-surface: #132634;
+  --color-surface-2: #1b3343;
+  --color-surface-3: #264355;
   --color-overlay: rgba(0, 0, 0, 0.66);
-  --color-text: #f1f8f4;
-  --color-text-muted: #b4cdc0;
-  --color-text-subtle: #97b3a5;
-  --color-text-inverse: #05241a;
-  --color-border: #1e5441;
-  --color-border-strong: #75998a;
-  --color-primary: #ffce00;
-  --color-primary-hover: #ffdf57;
-  --color-primary-soft: #1a5641;
-  --color-on-primary: #101512;
-  --color-accent-warm: #ff7387;
-  --color-focus: #ffce00;
+  --color-text: #eef5f6;
+  --color-text-muted: #afc2cb;
+  --color-text-subtle: #9bb0ba;
+  --color-text-inverse: #0c1924;
+  --color-border: #274252;
+  --color-border-strong: #7992a0;
+  --color-primary: #4cc9b0;
+  --color-primary-hover: #74d9c5;
+  --color-primary-soft: #143f42;
+  --color-on-primary: #06231f;
+  --color-brand: #0b5149;
+  --color-focus: #4cc9b0;
   --color-success-bg: #133022;
   --color-success-text: #8fd9ae;
   --color-warning-bg: #33280f;
@@ -179,8 +175,8 @@
   --color-danger: #f28b7f;
   --color-danger-bg: #3a1714;
   --color-danger-text: #f5a39a;
-  --skeleton-base: #0f4030;
-  --skeleton-shine: #185340;
+  --skeleton-base: #1b3343;
+  --skeleton-shine: #264355;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.4);

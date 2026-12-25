@@ -207,13 +207,13 @@ const Confidentialite = () => (
             </li>
             <li>
               <strong>CinetPay</strong> (Côte d’Ivoire) : prestataire de paiement Mobile Money,
-              uniquement lorsque le paiement en ligne est activé. AfrikaBnB lui transmet le montant,
+              uniquement lorsque le paiement en ligne est activé. Afenyo lui transmet le montant,
               la devise, une référence de transaction aléatoire, une description générique et la
               référence technique de la réservation ; aucun nom, e-mail ni téléphone n’est transmis
-              par AfrikaBnB. Les données que vous saisissez sur la page de paiement de CinetPay
+              par Afenyo. Les données que vous saisissez sur la page de paiement de CinetPay
               (numéro de téléphone Mobile Money, éventuellement nom ou e-mail) sont collectées
               directement par CinetPay et par votre opérateur, sous leur propre responsabilité et
-              selon leur politique de confidentialité. AfrikaBnB conserve en retour le statut du
+              selon leur politique de confidentialité. Afenyo conserve en retour le statut du
               paiement, le moyen de paiement (ex. Orange Money) et la référence de l’opérateur,
               pour la comptabilité et les remboursements.
             </li>

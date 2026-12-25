@@ -171,7 +171,7 @@ const ListingForm = ({ listing, onSaved, onCancel, onDraftSaved }) => {
     };
   }, [placesLoaded]);
 
-  // Géocodage via l'API AfrikaBnB (aucun appel Google depuis le navigateur).
+  // Géocodage via l'API Afenyo (aucun appel Google depuis le navigateur).
   const geocode = async () => {
     const query = form.address.trim() || form.location.trim();
     if (!query) {

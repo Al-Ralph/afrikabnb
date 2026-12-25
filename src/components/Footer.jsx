@@ -43,10 +43,10 @@ const Footer = () => {
             </ul>
           </nav>
         </div>
-        {/* Le nom revient en pleine largeur, ajusté par textLength : jamais de retour à la ligne. */}
-        <svg className="footer-wordmark" viewBox="0 0 1000 190" role="img" aria-label="AfrikaBnB">
-          <text x="0" y="160" textLength="1000" lengthAdjust="spacingAndGlyphs">
-            afrikabnb
+        {/* Le nom revient en grand, chasse fixée par textLength quelle que soit la police. */}
+        <svg className="footer-wordmark" viewBox="0 0 636 190" role="img" aria-label="Afenyo">
+          <text x="0" y="150" textLength="636" lengthAdjust="spacingAndGlyphs">
+            afenyo
           </text>
         </svg>
         <div className="footer-bottom">

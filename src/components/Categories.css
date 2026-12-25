@@ -44,8 +44,9 @@
 
 .category-item--active,
 .category-item--active:hover {
-  background: var(--color-togo-yellow);
-  color: var(--color-ink);
+  background: var(--color-primary-soft);
+  box-shadow: inset 4px 0 0 var(--color-primary);
+  color: var(--color-primary);
 }
 
 .categories-filters-btn {

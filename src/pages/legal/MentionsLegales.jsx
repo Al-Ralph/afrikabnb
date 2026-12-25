@@ -14,7 +14,7 @@ const MentionsLegales = () => (
         <section className="legal-section">
           <h2>1. Éditeur du site</h2>
           <p>
-            Le site AfrikaBnB (ci-après « le Site ») est édité par un entrepreneur individuel
+            Le site Afenyo (ci-après « le Site ») est édité par un entrepreneur individuel
             (auto-entrepreneur) agissant à titre de démonstration technique.
           </p>
           <ul>
@@ -73,7 +73,7 @@ const MentionsLegales = () => (
         <section className="legal-section">
           <h2>4. Nature du service</h2>
           <p>
-            AfrikaBnB est une <strong>marketplace de location courte durée en démonstration</strong>.
+            Afenyo est une <strong>marketplace de location courte durée en démonstration</strong>.
             Les annonces, notes et contenus illustratifs ne constituent pas une offre commerciale
             opérationnelle. Aucun paiement en ligne n’est proposé dans le code actuel.
           </p>

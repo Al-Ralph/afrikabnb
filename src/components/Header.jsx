@@ -8,13 +8,13 @@ import ThemeToggle from "./ThemeToggle";
 import AuthModal from "./AuthModal";
 import "./Header.css";
 
-// « a » aux couleurs du drapeau : panse rouge à l'étoile blanche, fût vert, sur carré jaune (même tracé que public/icon.svg).
+// « a » : panse blanche à l'étoile verte, fût ambre, sur carré vert (même tracé que public/icon.svg).
 const LogoMark = () => (
   <svg viewBox="0 0 512 512" className="header-logo-icon">
-    <path fill="var(--color-togo-yellow)" d="M0 0h512v512H0z" />
-    <path fill="var(--color-togo-green)" d="M312 116h84v280h-84z" />
-    <path fill="var(--color-togo-red)" d="M232 116a140 140 0 1 0 0 280h80V116z" />
-    <path fill="#fff" d="M228 170L248.7 233.6L315.5 233.6L261.4 272.9L282.1 336.4L228 297.1L173.9 336.4L194.6 272.9L140.5 233.6L207.3 233.6z" />
+    <path fill="var(--color-brand)" d="M0 0h512v512H0z" />
+    <path fill="var(--color-amber)" d="M312 116h84v280h-84z" />
+    <path fill="#fff" d="M232 116a140 140 0 1 0 0 280h80V116z" />
+    <path fill="var(--color-brand)" d="M228 170L248.7 233.6L315.5 233.6L261.4 272.9L282.1 336.4L228 297.1L173.9 336.4L194.6 272.9L140.5 233.6L207.3 233.6z" />
   </svg>
 );
 
@@ -128,11 +128,11 @@ const Header = () => {
     <>
       <header className="header">
         <div className="header-inner">
-          <Link to="/" className="header-logo" aria-label="AfrikaBnB — accueil">
+          <Link to="/" className="header-logo" aria-label="Afenyo — accueil">
             <span className="header-logo-icon-wrap" aria-hidden="true">
               <LogoMark />
             </span>
-            <span className="header-logo-text">afrikabnb</span>
+            <span className="header-logo-text">afenyo</span>
           </Link>
           <nav className="header-nav" aria-label="Navigation principale">
             <Link to="/carte" className="header-link">{t("header.map")}</Link>

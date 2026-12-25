@@ -44,8 +44,8 @@
   align-items: center;
   min-height: 64px;
   padding: 0 64px 0 var(--space-6);
-  background: var(--color-togo-green);
-  color: #fff;
+  background: var(--color-surface-2);
+  color: var(--color-text);
   flex-shrink: 0;
 }
 
@@ -75,7 +75,7 @@
 }
 
 .modal-close:hover {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--color-surface-3);
 }
 
 .modal-body {

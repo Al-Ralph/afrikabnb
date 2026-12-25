@@ -178,7 +178,7 @@ if (!["local", "supabase"].includes(storageDriver)) {
 // démarre quand même, chaque envoi est journalisé en erreur et ignoré.
 const emailDriver = (process.env.EMAIL_DRIVER || (isProduction ? "resend" : "console")).toLowerCase();
 const resendApiKey = process.env.RESEND_API_KEY || "";
-const emailFrom = process.env.EMAIL_FROM || "AfrikaBnB <onboarding@resend.dev>";
+const emailFrom = process.env.EMAIL_FROM || "Afenyo <onboarding@resend.dev>";
 if (!["console", "resend"].includes(emailDriver)) {
   errors.push('EMAIL_DRIVER doit valoir "console" ou "resend".');
 } else if (emailDriver === "resend" && !resendApiKey) {

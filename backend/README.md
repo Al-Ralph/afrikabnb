@@ -1,4 +1,4 @@
-# AfrikaBnB – Backend API
+# Afenyo – Backend API
 
 API Node.js (Express) avec base PostgreSQL hébergée sur **Supabase** (Prisma 5), authentification JWT, annonces et API Maps.
 Une pile locale Docker (API + PostgreSQL 16) reste disponible pour le développement hors ligne.
@@ -37,7 +37,7 @@ Copier `.env.example` vers `.env` et remplacer toutes les valeurs. La config est
 | `CINETPAY_API_KEY`, `CINETPAY_SITE_ID`, `CINETPAY_SECRET_KEY` | Clés du back-office CinetPay (menu Intégrations) ; la clé secrète vérifie le `x-token` des notifications | **obligatoires** si `PAYMENTS_ENABLED=true` et `PAYMENT_PROVIDER=cinetpay` |
 | `API_PUBLIC_URL` | URL publique de l’API vue par CinetPay (`notify_url`, `return_url`) | `APP_URL` (même origine via la réécriture Vercel / le proxy Vite) ; HTTPS en production |
 | `PAYMENT_DUE_MINUTES_INSTANT` / `PAYMENT_DUE_HOURS_REQUEST` | Délai de paiement d’une réservation instantanée (min, 5–1440) / d’une demande acceptée (h, 1–168) | `30` / `24` |
-| `EMAIL_FROM` | Expéditeur (domaine vérifié dans Resend) | `AfrikaBnB <onboarding@resend.dev>` (adresse de test Resend : n’envoie qu’à l’adresse du compte Resend) |
+| `EMAIL_FROM` | Expéditeur (domaine vérifié dans Resend) | `Afenyo <onboarding@resend.dev>` (adresse de test Resend : n’envoie qu’à l’adresse du compte Resend) |
 
 En production, l’API refuse de démarrer si `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET`, `CORS_ORIGIN` ou `APP_URL` est absent ou invalide, si `STORAGE_DRIVER=local` sans `STORAGE_ALLOW_LOCAL=1`, ou si `STORAGE_DRIVER=supabase` sans `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` ; elle avertit si une URL de base distante n’impose pas `sslmode=require`, si le pooler Supabase (port `6543`) est utilisé sans `pgbouncer=true`, ou si `RESEND_API_KEY` manque.
 
@@ -53,7 +53,7 @@ En `local` (développement), les fichiers vont dans `backend/uploads/` (ignoré 
 
 ### Emails (Resend)
 
-Créer un compte [Resend](https://resend.com), vérifier un domaine d’envoi, créer une clé API → `RESEND_API_KEY`, `EMAIL_FROM="AfrikaBnB <no-reply@votre-domaine>"`, `EMAIL_DRIVER=resend`. Les notifications de réservation vont à l’adresse du compte du voyageur, ou à `contactEmail` pour une réservation sans compte (le lien de suivi `${APP_URL}/reservation/<jeton>` n’apparaît que dans le premier e-mail : seul le hash est conservé ensuite). Les emails partent **après** le commit de la transaction, sans bloquer la réponse HTTP : un échec est journalisé (`[email] échec d'envoi`), jamais renvoyé au client. Gabarits FR (texte + HTML, tout contenu utilisateur échappé) dans `src/services/email/templates.js`.
+Créer un compte [Resend](https://resend.com), vérifier un domaine d’envoi, créer une clé API → `RESEND_API_KEY`, `EMAIL_FROM="Afenyo <no-reply@votre-domaine>"`, `EMAIL_DRIVER=resend`. Les notifications de réservation vont à l’adresse du compte du voyageur, ou à `contactEmail` pour une réservation sans compte (le lien de suivi `${APP_URL}/reservation/<jeton>` n’apparaît que dans le premier e-mail : seul le hash est conservé ensuite). Les emails partent **après** le commit de la transaction, sans bloquer la réponse HTTP : un échec est journalisé (`[email] échec d'envoi`), jamais renvoyé au client. Gabarits FR (texte + HTML, tout contenu utilisateur échappé) dans `src/services/email/templates.js`.
 
 ## Base de données Supabase
 

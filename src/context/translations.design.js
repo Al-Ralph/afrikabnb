@@ -31,7 +31,7 @@ export const designTranslations = {
         keyFacts: "Le logement en bref",
         petsOk: "Animaux acceptés",
         petsNo: "Animaux non acceptés",
-        hostRole: "Hôte sur AfrikaBnB",
+        hostRole: "Hôte sur Afenyo",
         location: "Emplacement",
       },
       favorites: {
@@ -78,7 +78,7 @@ export const designTranslations = {
         keyFacts: "At a glance",
         petsOk: "Pets allowed",
         petsNo: "No pets",
-        hostRole: "Host on AfrikaBnB",
+        hostRole: "Host on Afenyo",
         location: "Location",
       },
       favorites: {
@@ -125,7 +125,7 @@ export const designTranslations = {
         keyFacts: "En resumen",
         petsOk: "Se admiten mascotas",
         petsNo: "No se admiten mascotas",
-        hostRole: "Anfitrión en AfrikaBnB",
+        hostRole: "Anfitrión en Afenyo",
         location: "Ubicación",
       },
       favorites: {
@@ -172,7 +172,7 @@ export const designTranslations = {
         keyFacts: "Auf einen Blick",
         petsOk: "Haustiere erlaubt",
         petsNo: "Keine Haustiere",
-        hostRole: "Gastgeber auf AfrikaBnB",
+        hostRole: "Gastgeber auf Afenyo",
         location: "Lage",
       },
       favorites: {
@@ -219,7 +219,7 @@ export const designTranslations = {
         keyFacts: "Em resumo",
         petsOk: "Aceita animais",
         petsNo: "Não aceita animais",
-        hostRole: "Anfitrião na AfrikaBnB",
+        hostRole: "Anfitrião na Afenyo",
         location: "Localização",
       },
       favorites: {

@@ -2,7 +2,7 @@ import React from "react";
 import Icon from "./Icons";
 import "./EmptyState.css";
 
-// État vide illustré : carré jaune + pictogramme au trait, titre, texte, action.
+// État vide illustré : carré vert pâle + pictogramme au trait, titre, texte, action.
 // `role` optionnel (status / alert) pour conserver la sémantique des états existants.
 const EmptyState = ({ icon = "compass", title, children, action, role, compact = false, tone = "neutral" }) => (
   <div className={`empty-state${compact ? " empty-state--compact" : ""} empty-state--${tone}`} role={role}>

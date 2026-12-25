@@ -338,11 +338,11 @@
 }
 
 .review-star--on {
-  color: var(--color-accent-warm);
+  color: var(--color-primary);
 }
 
 .review-star:hover {
-  color: var(--color-accent-warm);
+  color: var(--color-primary);
   transform: scale(1.1);
 }
 

@@ -1,6 +1,6 @@
-/* Accueil aux couleurs du drapeau togolais, fixes dans les deux thèmes. */
+/* Accueil : un seul aplat vert, face à la photo ; le bandeau reste pâle. */
 .hero {
-  background: var(--color-togo-green);
+  background: var(--color-primary-soft);
 }
 
 .hero__split {
@@ -19,8 +19,8 @@
   gap: var(--space-6);
   padding: var(--space-6) var(--space-7) var(--space-6)
     max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
-  background: var(--color-togo-yellow);
-  color: var(--color-ink);
+  background: var(--color-brand);
+  color: #fff;
 }
 
 .hero__title {
@@ -35,7 +35,7 @@
 
 .hero__media {
   position: relative;
-  background: var(--color-togo-green);
+  background: var(--color-brand);
 }
 
 .hero__photo {
@@ -52,7 +52,7 @@
   right: 0;
   bottom: 0;
   padding: var(--space-1) var(--space-3);
-  background: var(--color-togo-green);
+  background: var(--color-brand);
   color: #fff;
   font-size: var(--text-xs);
 }
@@ -60,7 +60,7 @@
 /* --- Bandeau « Woezon » ----------------------------------------------------- */
 .hero__band {
   overflow: hidden;
-  padding: var(--space-4) 0 var(--space-3);
+  padding: var(--space-5) 0 var(--space-2);
 }
 
 .hero__track {
@@ -78,30 +78,21 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-display);
-  font-size: clamp(72px, 8.5vw, 132px);
+  font-size: clamp(40px, 4.6vw, 68px);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.045em;
   white-space: nowrap;
-  color: var(--color-togo-yellow);
+  color: var(--color-primary);
 }
 
-/* Canton du drapeau : étoile blanche sur carré rouge. */
+/* L'étoile du drapeau, en ambre. */
 .hero__star {
-  display: grid;
-  place-items: center;
-  width: 0.52em;
-  height: 0.52em;
-  margin: 0 0.24em;
-  background: var(--color-togo-red);
-}
-
-.hero__star::before {
-  content: "";
-  width: 68%;
-  height: 68%;
-  background: #fff;
-  clip-path: var(--togo-star);
+  width: 0.42em;
+  height: 0.42em;
+  margin: 0 0.4em;
+  background: var(--color-amber);
+  clip-path: var(--star);
 }
 
 @keyframes hero-marquee {
@@ -114,12 +105,12 @@
   max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 var(--gutter) var(--space-5);
-  color: #fff;
+  color: var(--color-text);
   font-size: var(--text-md);
 }
 
 .hero :focus-visible {
-  outline-color: var(--color-ink);
+  outline-color: var(--color-amber);
 }
 
 @media (max-width: 900px) {

@@ -1,29 +1,34 @@
-# AfrikaBnB — Design system « Woezon »
+# Afenyo — Design system « Woezon »
 
 Direction artistique (remplace « Lagune », vague 2). Ce document est la référence : toute nouvelle
 interface prend ses valeurs dans les jetons de `src/index.css`, jamais en dur.
 
 ## 1. Idée
 
-**« Woezon », bienvenue en éwé, aux couleurs du drapeau togolais.** L'accueil est coupé en deux :
-un panneau jaune (titre et recherche) contre une photo de Lomé, posés sur une bande verte où le
-mot défile, l'étoile blanche sur carré rouge entre chaque répétition.
+**« Woezon », bienvenue en éwé, dans les couleurs des services en ligne togolais.** Un panneau vert
+(titre et recherche) face à une photo de Lomé, puis un bandeau pâle où le mot défile entre des étoiles.
 
-- Signes de marque : **les aplats vert et jaune**, **l'étoile blanche sur rouge** (accueil, logo),
-  **l'étiquette de prix jaune** posée sur la photo.
-- Le logo est `afrikabnb` en bas de casse, précédé d'un « a » à panse rouge étoilée et fût vert, sur
-  carré jaune. Le nom revient en jaune et en pleine largeur au pied de page.
+- Couleurs relevées en décembre 2026 sur les sites en service au Togo : fond blanc, **une seule
+  couleur dominante**, un jaune ambré par touches. Le vert vient de service-public.gouv.tg
+  (`#026a59`) et de voyage.gouv.tg (`#006a4f`), l'ambre de anid.gouv.tg (`#fcba21`), le bleu nuit
+  des sites de l'ANID, d'Ecobank et de Semoa. Éviter le duo jaune vif et bleu roi (Yas) et le vert
+  vif `#179138` (Gozem) : ce sont leurs marques.
+- Le nom **Afenyo** vient de l'éwé *aƒe* (maison) et *nyo* (être bon) : « la bonne maison » (à faire
+  relire par un locuteur). Les identifiants techniques gardent l'ancien nom `afrikabnb` (cookie,
+  clés de stockage, base, URL Render).
+- Le logo est `afenyo` en bas de casse, précédé d'un « a » blanc étoilé à fût ambre, sur carré vert.
+  Le nom revient ton sur ton, en grand, au pied de page.
 - **L'ergonomie d'Airbnb, jamais son apparence.** On garde les parcours connus (chercher par
   lieu, dates, voyageurs ; filtrer ; réserver à côté des photos). On change toutes les formes :
 
-| Airbnb | AfrikaBnB |
+| Airbnb | Afenyo |
 | --- | --- |
 | Capsule de recherche | Phrase à compléter : « Je vais à… à ces dates… avec… » |
 | Rangée d'icônes de catégories | Liste de mots, à gauche des annonces |
-| Photo carrée arrondie, texte dessous | Carte en aplat vert, jaune ou blanc, lieu en grand |
+| Photo carrée arrondie, texte dessous | Carte blanche, lieu en grand au-dessus de la photo |
 | Cœur, points de défilement, étoile de note | Marque-page, segments, « 4/5 (1) » |
 | Mosaïque d'une grande et quatre petites photos | Bandes verticales, celle survolée s'ouvre |
-| Capsule avatar + menu, en-tête blanc | En-tête vert, bouton texte « Menu » |
+| Capsule avatar + menu | Liens près du logo, bouton texte « Menu » |
 
 - Afrique contemporaine, **sans motif « tribal »** ni wax en décor.
 - Mode d'usage : l'accueil persuade ; le reste de l'app sert une tâche (chercher, réserver,
@@ -33,36 +38,34 @@ mot défile, l'étoile blanche sur carré rouge entre chaque répétition.
 
 | Jeton | Clair | Sombre | Usage |
 | --- | --- | --- | --- |
-| `--color-togo-green` | `#006a4e` | idem | aplat de marque : en-tête, bande d'accueil, fiche, cartes, pied de page |
-| `--color-togo-yellow` | `#ffce00` | idem | panneau d'accueil, cartes, prix, catégorie active, logo (texte encre dessus) |
-| `--color-togo-red` | `#d21034` | idem | carré de l'étoile (accueil, logo) |
-| `--color-ink` | `#101512` | idem | texte sur jaune |
-| `--color-bg` | `#e8f2eb` | `#05241a` | fond de page |
-| `--color-surface` | `#ffffff` | `#0a3527` | panneaux, cartes, champs |
-| `--color-surface-2` | `#d8e8de` | `#114534` | survols, zones tonales |
-| `--color-surface-3` | `#c5dacd` | `#1a5641` | étoiles vides, images absentes |
-| `--color-text` | `#0c1f17` | `#f1f8f4` | texte courant (≥ 10:1 hors surface-3) |
-| `--color-text-muted` | `#3d5147` | `#b4cdc0` | texte secondaire (≥ 5:1) |
-| `--color-text-subtle` | `#4d6157` | `#97b3a5` | placeholders, indices (≥ 4,8:1 ; pas sur surface-3 en sombre) |
-| `--color-border` | `#bcd2c4` | `#1e5441` | séparateurs discrets |
-| `--color-border-strong` | `#5d766a` | `#75998a` | contours de champs (≥ 3:1) |
-| `--color-primary` | `#006a4e` | `#ffce00` | action principale, liens, focus |
-| `--color-on-primary` | `#ffffff` | `#101512` | texte sur primaire (6,6:1 / 12,4:1) |
-| `--color-primary-soft` | `#cfe6d9` | `#1a5641` | sélection, pastilles, états vides |
-| `--color-accent-warm` | `#d21034` | `#ff7387` | rouge du drapeau : étoiles des avis, favori enregistré |
+| `--color-brand` | `#00695a` | `#0b5149` | aplat de marque : panneau d'accueil, pied de page, logo |
+| `--color-amber` | `#fcba21` | idem | bouton Rechercher, étoiles, logo (texte encre dessus) |
+| `--color-ink` | `#0b2233` | idem | texte sur ambre |
+| `--color-bg` | `#f6f9f9` | `#0c1924` | fond de page |
+| `--color-surface` | `#ffffff` | `#132634` | panneaux, cartes, champs |
+| `--color-surface-2` | `#edf3f3` | `#1b3343` | survols, zones tonales |
+| `--color-surface-3` | `#dde8e8` | `#264355` | étoiles vides, images absentes |
+| `--color-text` | `#0b2233` | `#eef5f6` | texte courant (≥ 9:1) |
+| `--color-text-muted` | `#455a68` | `#afc2cb` | texte secondaire (≥ 5:1) |
+| `--color-text-subtle` | `#566a77` | `#9bb0ba` | placeholders, indices (≥ 4,5:1) |
+| `--color-border` | `#d5e0e1` | `#274252` | séparateurs discrets |
+| `--color-border-strong` | `#6f848e` | `#7992a0` | contours de champs (≥ 3:1) |
+| `--color-primary` | `#00695a` | `#4cc9b0` | action principale, liens, focus |
+| `--color-on-primary` | `#ffffff` | `#06231f` | texte sur primaire (6,6:1 / 8,1:1) |
+| `--color-primary-soft` | `#e0f0ec` | `#143f42` | sélection, pastilles, états vides |
 | `--color-success-*`, `--color-warning-*`, `--color-danger*` | | | statuts, alertes |
 
 Règles :
-- **Le vert et le jaune signent. Le vert agit en clair, le jaune en sombre.** Le jaune n'est jamais une couleur de texte sur
-  fond clair (contraste insuffisant) : il sert d'aplat sous de l'encre, ou de texte sur le vert.
-- Le rouge reste une petite touche : étoile du drapeau, notes et favoris. Sans lui, vert, jaune
-  et étoile évoqueraient le Brésil ; en grand, il évoquerait Airbnb.
+- **Une couleur domine : le vert.** Un seul grand aplat par écran ; ailleurs, sa version pâle
+  (`--color-primary-soft`).
+- **L'ambre se compte sur les doigts** : une action par écran au plus, jamais en texte sur fond clair.
+- Pas de rouge hors erreurs, pas de cartes de couleurs différentes côte à côte.
 - Le texte courant est dans l'encre pleine ; le gris (`muted`) est réservé au secondaire.
 - Les surfaces se séparent par un **pas de ton**, pas par une bordure + ombre.
-- L'en-tête, l'accueil et le pied de page gardent leurs couleurs dans les deux thèmes.
+- Le vert de marque s'assombrit en thème sombre ; l'ambre ne change pas.
 - Contrastes vérifiés AA (texte ≥ 4,5:1, composants ≥ 3:1) dans les deux thèmes.
 
-> Note marque : `theme-color`, manifeste PWA et icônes reprennent le vert `#006a4e` et le jaune `#ffce00`.
+> Note marque : `theme-color`, manifeste PWA et icônes reprennent le vert `#00695a` et l'ambre `#fcba21`.
 
 ## 3. Thème sombre
 
@@ -119,18 +122,18 @@ Règles :
 - **Champs** : contour `--color-border-strong`, rayon 4 px, focus = contour primaire
   + halo 1 px ; erreurs en `--color-danger` avec message texte.
 - **Focus** : anneau 2 px `--color-focus`, décalé de 2 px, partout (`:focus-visible`).
-- **Cartes d'annonce** : aplat vert (4n+1), jaune (4n+3) ou surface, photo 4:3 sans rayon ;
-  lieu en grand, région en petit, note « 4/5 (1) », prix en étiquette jaune sur la photo.
+- **Cartes d'annonce** : fond de surface et filet, photo 4:3 sans rayon ;
+  lieu en grand, région en petit, note « 4/5 (1) », prix en étiquette blanche sur la photo.
 - **Recherche** : phrase à compléter, champs soulignés d'un trait épais. Échap ferme le panneau
   ouvert et rend le focus au champ.
 - **Catégories** : liste de mots collante à gauche ; bande défilante sous 900 px.
-- **Fenêtres** : en-tête vert, titre à gauche, croix à droite. Aucun contrôle rond (boutons +/−,
+- **Fenêtres** : en-tête tonal, titre à gauche, croix à droite. Aucun contrôle rond (boutons +/−,
   jours du calendrier, avatars, curseurs) ; seuls les boutons radio et indicateurs natifs le restent.
-- **Fiche logement** : bandeau vert pleine largeur (titre jaune), photos en bandes qui le chevauchent.
+- **Fiche logement** : bandeau vert pâle pleine largeur, photos en bandes qui le chevauchent.
 - **Squelettes** (`Skeleton.jsx`) : `ListingGridSkeleton`, `ListSkeleton`,
   `PropertySkeleton`, `ProfileSkeleton`. Un seul `role="status"` avec texte masqué
   (`.sr-only`), formes `aria-hidden`.
-- **États vides** (`EmptyState.jsx`) : carré jaune + pictogramme au trait, titre,
+- **États vides** (`EmptyState.jsx`) : carré vert pâle + pictogramme au trait, titre,
   texte, action. Variante `compact`, ton `danger` pour les erreurs.
 - **Icônes** (`Icons.jsx`, `CategoryIcons.jsx`) : SVG au trait 1,75, viewBox 24, bouts
   ronds. Aucune icône en caractère Unicode ou emoji.
@@ -156,7 +159,7 @@ Règles :
   `public/images/hero-lome-800.webp` (≈ 37 Ko), WebP générés avec ffmpeg depuis
   `images.unsplash.com/photo-1507975840173-2ea123318205`.
 - Chargement : `srcset`/`sizes`, `fetchpriority="high"`, préchargement dans `index.html`.
-  Repli : le panneau jaune et la bande « Woezon » seuls si l'image ne charge pas.
+  Repli : le panneau vert et la bande « Woezon » seuls si l'image ne charge pas.
 
 ## 10. Textes de l'interface (i18n)
 

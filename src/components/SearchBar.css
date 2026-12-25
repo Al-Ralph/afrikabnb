@@ -1,8 +1,8 @@
-/* Recherche en forme de phrase, posée sur le panneau jaune (couleurs fixes dans les deux thèmes). */
+/* Recherche en forme de phrase, posée sur le panneau vert. */
 .search-bar {
   width: 100%;
   max-width: 560px;
-  color: var(--color-ink);
+  color: inherit;
 }
 
 .search-field {
@@ -30,11 +30,11 @@
   min-height: 40px;
   padding: 0;
   border: none;
-  border-bottom: 3px solid var(--color-ink);
+  border-bottom: 2px solid currentColor;
   border-radius: 0;
   outline: none;
   background: transparent;
-  color: var(--color-togo-green);
+  color: #fff;
   font: inherit;
   font-weight: 700;
   text-align: left;
@@ -43,7 +43,7 @@
 
 .search-input::placeholder,
 .search-input-btn--empty {
-  color: #4a4632;
+  color: #d3e6e2;
   font-weight: 400;
   opacity: 1;
 }
@@ -55,12 +55,17 @@
 }
 
 .search-input:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .search-input:focus-visible {
   outline: none;
   background: #fff;
+  color: var(--color-ink);
+}
+
+.search-input:focus-visible::placeholder {
+  color: #455a68;
 }
 
 .search-btn {
@@ -72,8 +77,8 @@
   margin-top: var(--space-5);
   padding: 0 var(--space-7);
   border: none;
-  background: var(--color-togo-green);
-  color: #fff;
+  background: var(--color-amber);
+  color: var(--color-ink);
   font-family: var(--font-display);
   font-size: var(--text-md);
   font-weight: 700;
@@ -81,7 +86,7 @@
 }
 
 .search-btn:hover {
-  background: var(--color-ink);
+  background: #ffcd5c;
 }
 
 .search-btn:active {
