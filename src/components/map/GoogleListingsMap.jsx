@@ -15,7 +15,7 @@ const IDLE_DEBOUNCE_MS = 300;
 // Marqueur « pastille de prix » dessiné en SVG (pas de dépendance ni de mapId requis).
 function priceIcon(g, text, active) {
   const width = Math.max(56, text.length * 8 + 20);
-  const fill = active ? "#0b5d46" : "#ffffff";
+  const fill = active ? "#006a4e" : "#ffffff";
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="30">` +
     `<rect x="1" y="1" width="${width - 2}" height="28" rx="14" fill="${fill}" stroke="#222222" stroke-opacity="0.25"/>` +

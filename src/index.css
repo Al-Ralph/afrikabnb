@@ -1,6 +1,6 @@
 /* ==========================================================================
    AfrikaBnB — design tokens (voir DESIGN.md)
-   Direction « Woezon » : latérite et encre pour la marque, vert lagune pour l'action.
+   Direction « Woezon » : vert, jaune, rouge et étoile blanche du drapeau togolais.
    Thème clair par défaut ; sombre via prefers-color-scheme ou data-theme
    (posé avant le rendu par le script inline de index.html).
    ========================================================================== */
@@ -26,16 +26,20 @@
   --color-border-strong: #857d77;
 
   /* Marque */
-  --color-primary: #0b5d46;
-  --color-primary-hover: #084a38;
-  --color-primary-soft: #dcebe3;
+  --color-primary: #006a4e;
+  --color-primary-hover: #00523c;
+  --color-primary-soft: #d9ece4;
   --color-on-primary: #ffffff;
-  --color-accent-warm: #b5461e;
-  /* Identité « Woezon » : aplat latérite et encre, fixes dans les deux thèmes (accueil, pied de page). */
-  --color-laterite: #a8401c;
-  --color-ink: #17110d;
-  --color-laterite-light: #e0683c;
-  --color-focus: #0b5d46;
+  --color-accent-warm: #d21034;
+  /* Couleurs du drapeau togolais, fixes dans les deux thèmes (accueil, logo, prix, pied de page). */
+  --color-togo-green: #006a4e;
+  --color-togo-yellow: #ffce00;
+  --color-togo-red: #d21034;
+  --color-ink: #101512;
+  /* Bandes du drapeau, à poser sur un fond vert : jaune, vert, jaune, vert. */
+  --togo-stripes: repeating-linear-gradient(var(--color-togo-yellow) 0 25%, var(--color-togo-green) 25% 50%);
+  --togo-star: polygon(50.0% 0.0%, 61.2% 34.5%, 97.6% 34.5%, 68.2% 55.9%, 79.4% 90.5%, 50.0% 69.1%, 20.6% 90.5%, 31.8% 55.9%, 2.4% 34.5%, 38.8% 34.5%);
+  --color-focus: #006a4e;
 
   /* États */
   --color-success-bg: #e3f1e8;
@@ -91,11 +95,11 @@
   --page-max: 1320px;
 
   /* Rayons : contrôles en pilule, champs 10 px, cartes 16 px */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 6px;
 
   /* Ombres : uniquement pour ce qui flotte (menus, dialogues, barre collante) */
   --shadow-sm: 0 1px 2px rgba(18, 26, 23, 0.06), 0 1px 1px rgba(18, 26, 23, 0.04);
@@ -132,7 +136,7 @@
     --color-primary-hover: #6dd2a9;
     --color-primary-soft: #183a2d;
     --color-on-primary: #04251a;
-    --color-accent-warm: #e98a62;
+    --color-accent-warm: #ff7387;
     --color-focus: #6dd2a9;
     --color-success-bg: #133022;
     --color-success-text: #8fd9ae;
@@ -166,7 +170,7 @@
   --color-primary-hover: #6dd2a9;
   --color-primary-soft: #183a2d;
   --color-on-primary: #04251a;
-  --color-accent-warm: #e98a62;
+  --color-accent-warm: #ff7387;
   --color-focus: #6dd2a9;
   --color-success-bg: #133022;
   --color-success-text: #8fd9ae;

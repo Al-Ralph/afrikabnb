@@ -96,19 +96,25 @@
   white-space: nowrap;
 }
 
+/* Étiquette de prix, comme au marché : jaune, collée au coin de la photo. */
 .property-card-price {
-  margin: var(--space-1) 0 0;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-togo-yellow);
+  color: var(--color-ink);
   font-size: var(--text-sm);
-  color: var(--color-text-muted);
+  line-height: 1.2;
 }
 
 .property-card-price strong {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: var(--tracking-tight);
   font-variant-numeric: tabular-nums;
-  color: var(--color-text);
 }
 
 /* Favori : pastille sur la photo */
@@ -136,7 +142,7 @@
 
 .property-card-favorite:hover {
   transform: scale(1.08);
-  color: #b5461e;
+  color: #d21034;
 }
 
 .property-card-favorite:active {
@@ -145,7 +151,7 @@
 
 .property-card-favorite--active,
 .property-card-favorite--active:hover {
-  color: #b5461e;
+  color: #d21034;
 }
 
 .property-card-favorite--active svg {
@@ -170,7 +176,7 @@
 .property-card-favorite:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px #0b5d46;
+  box-shadow: 0 0 0 4px var(--color-togo-green);
 }
 
 /* --- Mini-carrousel de photos (annonces à plusieurs photos) ------------------- */
@@ -223,7 +229,7 @@
 .property-card-arrow:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px #0b5d46;
+  box-shadow: 0 0 0 4px var(--color-togo-green);
 }
 
 /* Appareils tactiles : on glisse, pas de flèches. */
@@ -235,11 +241,10 @@
 
 .property-card-dots {
   position: absolute;
-  left: 50%;
+  right: var(--space-3);
   bottom: var(--space-3);
   display: flex;
   gap: 5px;
-  transform: translateX(-50%);
 }
 
 .property-card-dots span {

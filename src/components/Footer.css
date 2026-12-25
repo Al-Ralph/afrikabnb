@@ -1,12 +1,13 @@
-/* Pied de page : aplat encre dans les deux thèmes, le nom en pleine largeur (identité « Woezon »). */
+/* Pied de page : bandes du drapeau puis aplat vert, le nom en jaune et en pleine largeur, dans les deux thèmes. */
 .footer {
-  --footer-bg: var(--color-ink);
-  --footer-text: #f4f4f2;
-  --footer-muted: #c4c4c0;
+  --footer-bg: var(--color-togo-green);
+  --footer-stripes: 48px;
+  --footer-text: #fff;
+  --footer-muted: #dcebe4;
   flex-shrink: 0;
   margin-top: auto;
-  padding: var(--space-8) var(--gutter) var(--space-5);
-  background: var(--footer-bg);
+  padding: calc(var(--footer-stripes) + var(--space-8)) var(--gutter) var(--space-5);
+  background: var(--togo-stripes) top / 100% var(--footer-stripes) no-repeat var(--footer-bg);
   color: var(--footer-text);
 }
 
@@ -34,7 +35,7 @@
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.03em;
-  fill: var(--color-laterite-light);
+  fill: var(--color-togo-yellow);
 }
 
 /* Unités du viewBox (1000 × 190) : textLength ajuste ensuite la chasse à la largeur exacte. */
@@ -97,11 +98,11 @@
 }
 
 .footer :focus-visible {
-  outline-color: #f2a27e;
+  outline-color: var(--color-togo-yellow);
 }
 
 .footer ::selection {
-  background: #f2a27e;
+  background: var(--color-togo-yellow);
   color: var(--color-ink);
 }
 
@@ -117,7 +118,7 @@
 
 @media (max-width: 768px) {
   .footer {
-    padding-top: var(--space-7);
+    padding-top: calc(var(--footer-stripes) + var(--space-7));
   }
 
   .footer-grid {

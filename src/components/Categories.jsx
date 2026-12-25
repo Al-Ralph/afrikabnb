@@ -2,7 +2,6 @@ import React from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { useSearch } from "../context/SearchContext";
 import { categories } from "../data/listings";
-import CategoryIcon from "./CategoryIcons";
 import { pluralize } from "../utils/plural";
 import "./Categories.css";
 
@@ -37,7 +36,6 @@ const Categories = ({ onOpenFilters, activeFilters = 0 }) => {
               aria-pressed={active}
               onClick={() => toggleCategory(cat.id)}
             >
-              <span className="category-icon" aria-hidden="true"><CategoryIcon id={cat.id} /></span>
               <span className="category-label">{t(`categories.${cat.id}`)}</span>
             </button>
           );

@@ -9,7 +9,7 @@
     color var(--dur-slow) var(--ease-std);
 }
 
-/* Accueil : posé sur l'aplat latérite, transparent tant qu'on n'a pas défilé. */
+/* Accueil : posé sur l'aplat vert, transparent tant qu'on n'a pas défilé. */
 .header--over-hero {
   position: fixed;
   left: 0;
@@ -63,34 +63,13 @@
   transition: transform var(--dur-slow) var(--ease-out);
 }
 
-.header-logo-ground {
-  fill: var(--color-laterite);
-}
-
-.header-logo-left {
-  stroke: var(--color-ink);
-}
-
-.header-logo-right {
-  stroke: #fff;
-}
-
-/* Sur l'aplat latérite, le carré passe à l'encre. */
-.header--over-hero:not(.header--scrolled) .header-logo-ground {
-  fill: var(--color-ink);
-}
-
-.header--over-hero:not(.header--scrolled) .header-logo-left {
-  stroke: var(--color-laterite-light);
-}
-
 .header-logo:hover .header-logo-icon-wrap {
   transform: translateY(-2px);
 }
 
 .header-logo-icon {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
 }
 
 .header-logo-text {

@@ -91,6 +91,11 @@ const PropertyCard = ({ id, location, title, price, pricePerNight, currency, rat
           ) : (
             <span className="property-card-image property-card-image--empty" role="img" aria-label={title} />
           )}
+          <p className="property-card-price">
+            {/* Annonces API : devise de l'annonce ; données de démo (sans devise) : dollars. */}
+            <strong>{currency ? formatAmount(displayPrice, currency) : `$${displayPrice}`}</strong>{" "}
+            {t("common.night")}
+          </p>
         </div>
         <div className="property-card-body">
           <div className="property-card-head">
@@ -105,11 +110,6 @@ const PropertyCard = ({ id, location, title, price, pricePerNight, currency, rat
             )}
           </div>
           <p className="property-card-title">{title}</p>
-          <p className="property-card-price">
-            {/* Annonces API : devise de l'annonce ; données de démo (sans devise) : dollars. */}
-            <strong>{currency ? formatAmount(displayPrice, currency) : `$${displayPrice}`}</strong>{" "}
-            {t("common.night")}
-          </p>
         </div>
       </Link>
       {photos && (

@@ -1,4 +1,4 @@
-/* Accueil « Woezon » : aplat latérite (terre rouge des pistes) fixe dans les deux thèmes. */
+/* Accueil « Woezon » aux couleurs du drapeau togolais, fixes dans les deux thèmes. */
 .hero {
   position: relative;
 }
@@ -9,20 +9,21 @@
 }
 
 .hero__stage {
-  --hero-ground: var(--color-laterite);
+  --hero-ground: var(--color-togo-green);
+  --stripes: 88px;
   --hero-ink: var(--color-ink);
   --hero-paper: #fff;
   --type: clamp(150px, 15vw, 230px);
-  --sq: clamp(240px, 21vw, 320px);
+  --sq: clamp(240px, 19vw, 290px);
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: clamp(640px, 92vh, 860px);
-  padding: calc(var(--header-h) + var(--space-6)) 0 calc(var(--hero-overlap) + var(--space-8));
+  min-height: 640px;
+  padding: calc(var(--header-h) + var(--space-4)) 0 calc(var(--stripes) + var(--space-6));
   overflow: hidden;
   color: var(--hero-paper);
-  background: var(--hero-ground);
+  background: var(--togo-stripes) bottom / 100% var(--stripes) no-repeat var(--hero-ground);
 }
 
 /* Bande : le mot défile d'un bord à l'autre, la photo carrée est centrée dessous. */
@@ -54,15 +55,25 @@
   line-height: 0.9;
   letter-spacing: -0.045em;
   white-space: nowrap;
-  color: var(--hero-ink);
+  color: var(--color-togo-yellow);
 }
 
-.hero__dot {
-  width: 0.22em;
-  height: 0.22em;
-  margin: 0 0.32em;
-  border-radius: 50%;
-  background: currentColor;
+/* Canton du drapeau : étoile blanche sur carré rouge. */
+.hero__star {
+  display: grid;
+  place-items: center;
+  width: 0.52em;
+  height: 0.52em;
+  margin: 0 0.2em;
+  background: var(--color-togo-red);
+}
+
+.hero__star::before {
+  content: "";
+  width: 68%;
+  height: 68%;
+  background: var(--hero-paper);
+  clip-path: var(--togo-star);
 }
 
 /* Fenêtre : couvre la bande, découpée au carré central ; la copie claire y suit la même course. */
@@ -103,7 +114,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: var(--space-7);
+  margin-top: var(--space-5);
   padding: 0 var(--gutter);
   text-align: center;
 }
@@ -166,16 +177,13 @@
   font-size: var(--text-base);
 }
 
-/* Sur la latérite, l'action est à l'encre : le vert lagune y manquerait de contraste. */
-.hero .hero__cta--ink {
-  border-color: var(--hero-ink);
-  background: var(--hero-ink);
-  color: var(--hero-paper);
+.hero .hero__cta--main {
+  background: var(--color-togo-yellow);
+  color: var(--hero-ink);
 }
 
-.hero .hero__cta--ink:hover {
-  border-color: #000;
-  background: #000;
+.hero .hero__cta--main:hover {
+  background: var(--hero-paper);
 }
 
 .hero__cta--ghost {
@@ -195,7 +203,7 @@
 }
 
 .hero__credit {
-  margin: var(--space-6) 0 0;
+  margin: var(--space-5) 0 0;
   font-size: var(--text-xs);
 }
 
@@ -223,9 +231,10 @@
   .hero__stage {
     --type: 34vw;
     --sq: 50vw;
+    --stripes: 56px;
     min-height: 0;
     padding-top: calc(var(--header-h) + var(--space-7));
-    padding-bottom: calc(var(--hero-overlap) + var(--space-7));
+    padding-bottom: calc(var(--stripes) + var(--space-6));
   }
 
   .hero__content {
@@ -251,7 +260,7 @@
 
   .hero__line + .hero__line,
   .hero__word + .hero__word,
-  .hero__dot {
+  .hero__star {
     display: none;
   }
 }

@@ -5,14 +5,16 @@ interface prend ses valeurs dans les jetons de `src/index.css`, jamais en dur.
 
 ## 1. Idée
 
-**« Woezon », bienvenue en éwé, devient le monument de la page.** Le mot défile d'un bord à
-l'autre sur un aplat latérite (la terre rouge des pistes) et passe au blanc en traversant une
-photo carrée de Lomé.
+**« Woezon », bienvenue en éwé, aux couleurs du drapeau togolais.** Le mot défile en jaune sur
+le vert du drapeau, l'étoile blanche sur carré rouge entre chaque répétition, et passe au blanc en traversant
+une photo carrée de Lomé.
 
-- Trois signes portent la marque : **l'aplat latérite**, **le carré à angles vifs** (photo
-  d'accueil, cartes, logo) et **la lettre qui change de couleur en le traversant** (logo).
-- Le logo est `afrikabnb` en bas de casse, précédé d'un « a » moitié encre, moitié blanc dans
-  un carré latérite. Le nom revient en pleine largeur au pied de page.
+- Signes de marque : **les bandes vert/jaune** (accueil, pied de page), **l'étoile blanche**
+  (accueil, logo), **l'étiquette de prix jaune** posée sur la photo.
+- Le logo est `afrikabnb` en bas de casse, précédé d'un « a » à panse rouge étoilée et fût vert, sur
+  carré jaune. Le nom revient en jaune et en pleine largeur au pied de page.
+- **Se distinguer d'Airbnb** : jamais de rouge ou corail comme couleur de marque, pas de
+  pilules, pas de rangée d'icônes de catégories, pas de prix en petit sous la photo.
 - Afrique contemporaine, **sans motif « tribal »** ni wax en décor.
 - Mode d'usage : l'accueil persuade ; le reste de l'app sert une tâche (chercher, réserver,
   gérer) : précision et lisibilité avant l'effet.
@@ -21,9 +23,10 @@ photo carrée de Lomé.
 
 | Jeton | Clair | Sombre | Usage |
 | --- | --- | --- | --- |
-| `--color-laterite` | `#a8401c` | idem | aplat de marque : accueil, logo (texte blanc 6:1) |
-| `--color-laterite-light` | `#e0683c` | idem | nom au pied de page, « a » du logo sur l'accueil |
-| `--color-ink` | `#17110d` | idem | le mot géant, bouton d'accueil, pied de page |
+| `--color-togo-green` | `#006a4e` | idem | aplat de marque : accueil, pied de page, catégorie active |
+| `--color-togo-yellow` | `#ffce00` | idem | mot géant, prix, bouton d'accueil, logo (texte encre dessus) |
+| `--color-togo-red` | `#d21034` | idem | carré de l'étoile (accueil, logo) |
+| `--color-ink` | `#101512` | idem | texte sur jaune |
 | `--color-bg` | `#f4f4f2` | `#12100f` | fond de page |
 | `--color-surface` | `#ffffff` | `#1c1917` | panneaux, cartes, champs |
 | `--color-surface-2` | `#eaeae7` | `#26221f` | survols, zones tonales |
@@ -33,22 +36,23 @@ photo carrée de Lomé.
 | `--color-text-subtle` | `#655d57` | `#9a928b` | placeholders, indices (≥ 5:1) |
 | `--color-border` | `#d9d8d4` | `#332e2a` | séparateurs discrets |
 | `--color-border-strong` | `#857d77` | `#7d756e` | contours de champs (≥ 3:1) |
-| `--color-primary` | `#0b5d46` | `#4fbf93` | action principale, liens, focus |
+| `--color-primary` | `#006a4e` | `#4fbf93` | action principale, liens, focus |
 | `--color-on-primary` | `#ffffff` | `#04251a` | texte sur primaire (7,9:1 / 7,2:1) |
-| `--color-primary-soft` | `#dcebe3` | `#183a2d` | sélection, pastilles, états vides |
-| `--color-accent-warm` | `#b5461e` | `#e98a62` | latérite : étoiles, cœur favori |
+| `--color-primary-soft` | `#d9ece4` | `#183a2d` | sélection, pastilles, états vides |
+| `--color-accent-warm` | `#d21034` | `#ff7387` | rouge du drapeau : étoiles de notes, cœur favori |
 | `--color-success-*`, `--color-warning-*`, `--color-danger*` | | | statuts, alertes |
 
 Règles :
-- **La latérite signe, le vert agit.** L'aplat latérite est réservé à la marque (accueil, logo) ;
-  le vert lagune aux actions et à l'état actif. Exception : sur la latérite, l'action est à l'encre.
-- `--color-accent-warm` reste réservée aux notes et favoris.
+- **Le vert et le jaune signent, le vert agit.** Le jaune n'est jamais une couleur de texte sur
+  fond clair (contraste insuffisant) : il sert d'aplat sous de l'encre, ou de texte sur le vert.
+- Le rouge reste une petite touche : étoile du drapeau, notes et favoris. Sans lui, vert, jaune
+  et étoile évoqueraient le Brésil ; en grand, il évoquerait Airbnb.
 - Le texte courant est dans l'encre pleine ; le gris (`muted`) est réservé au secondaire.
 - Les surfaces se séparent par un **pas de ton**, pas par une bordure + ombre.
-- L'accueil (latérite) et le pied de page (encre) gardent leurs couleurs dans les deux thèmes.
+- L'accueil et le pied de page (verts) gardent leurs couleurs dans les deux thèmes.
 - Contrastes vérifiés AA (texte ≥ 4,5:1, composants ≥ 3:1) dans les deux thèmes.
 
-> Note marque : `theme-color`, manifeste PWA et icônes sont en latérite `#a8401c`.
+> Note marque : `theme-color`, manifeste PWA et icônes reprennent le vert `#006a4e` et le jaune `#ffce00`.
 
 ## 3. Thème sombre
 
@@ -81,8 +85,8 @@ Règles :
 
 - Échelle 4 px : `--space-1` 4 → `--space-9` 96. Gouttière `--gutter` 16→40 px,
   largeur max `--page-max` 1320 px. Écart entre sections ≥ 96 px sur desktop.
-- Rayons : contrôles **en pilule** (`--radius-pill`), champs 10 px (`--radius-sm`),
-  panneaux 16 px (`--radius-md`), **photos d'annonces sans rayon**, panneaux flottants 20 px (`--radius-lg`).
+- Rayons : angles nets. Contrôles 6 px (`--radius-pill`, nom historique), champs 4 px
+  (`--radius-sm`), panneaux 6 et 8 px (`--radius-md`, `--radius-lg`), **photos sans rayon**.
 - Ombres **uniquement pour ce qui flotte** : menus, dialogues, barre de recherche sur
   l'accueil, widget de réservation collant (`--shadow-md`, `--shadow-lg`). Rien au repos.
 
@@ -106,7 +110,7 @@ Règles :
   + halo 1 px ; erreurs en `--color-danger` avec message texte.
 - **Focus** : anneau 2 px `--color-focus`, décalé de 2 px, partout (`:focus-visible`).
 - **Cartes d'annonce** : photo carrée à angles vifs, pas de boîte ni d'ombre ; lieu en titre,
-  note avec étoile SVG, prix en police de titre (22 px).
+  note avec étoile SVG, prix en étiquette jaune au coin bas gauche de la photo.
 - **Squelettes** (`Skeleton.jsx`) : `ListingGridSkeleton`, `ListSkeleton`,
   `PropertySkeleton`, `ProfileSkeleton`. Un seul `role="status"` avec texte masqué
   (`.sr-only`), formes `aria-hidden`.
@@ -136,7 +140,7 @@ Règles :
   `public/images/hero-lome-800.webp` (≈ 37 Ko), WebP générés avec ffmpeg depuis
   `images.unsplash.com/photo-1507975840173-2ea123318205`.
 - Chargement : `srcset`/`sizes`, `fetchpriority="high"`, préchargement dans `index.html`.
-  Repli : l'aplat latérite et la ligne « Woezon » seuls si l'image ne charge pas.
+  Repli : l'aplat vert et la ligne « Woezon » seuls si l'image ne charge pas.
 
 ## 10. Textes de l'interface (i18n)
 

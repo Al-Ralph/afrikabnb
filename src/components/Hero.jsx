@@ -20,13 +20,13 @@ const Line = () => (
     {Array.from({ length: 6 }, (_, i) => (
       <span key={i} className="hero__word">
         {WORD}
-        <span className="hero__dot" />
+        <span className="hero__star" />
       </span>
     ))}
   </span>
 );
 
-// Accueil, identité « Woezon » : aplat latérite, le mot d'accueil en monument, une photo de Lomé au centre.
+// Accueil, identité « Woezon » : couleurs du drapeau togolais, le mot d'accueil en monument, une photo de Lomé au centre.
 // La recherche (rendue par Home) chevauche le bas de la scène.
 const Hero = () => {
   const { t } = useLanguage();
@@ -75,7 +75,7 @@ const Hero = () => {
           <p className="hero__lead">{t("ui.hero.lead")}</p>
           <p className="hero__fact">{t("ui.hero.fact")}</p>
           <div className="hero__actions">
-            <button type="button" className="btn hero__cta hero__cta--ink" onClick={scrollToListings}>
+            <button type="button" className="btn hero__cta hero__cta--main" onClick={scrollToListings}>
               {t("home.cinematicCta")}
             </button>
             <Link className="btn hero__cta hero__cta--ghost" to="/carte">
