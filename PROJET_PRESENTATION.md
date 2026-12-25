@@ -1,4 +1,4 @@
-# AfrikaBnB Platform
+# Afenyo Platform
 ## Plateforme de réservation de logements avec recherche multicritère et cartographie
 
 **01/2026 – en cours**

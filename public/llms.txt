@@ -1,4 +1,4 @@
-# AfrikaBnB
+# Afenyo
 
 > Marketplace de démonstration (démo) pour la location courte durée en Afrique.
 > Projet solo auto-entrepreneur, sans paiement en ligne ni activité commerciale opérationnelle.

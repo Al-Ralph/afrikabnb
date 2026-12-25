@@ -1,4 +1,4 @@
-# Mise en ligne d'AfrikaBnB
+# Mise en ligne d'Afenyo
 
 Guide pas à pas, à suivre **dans l'ordre**. Architecture visée :
 
@@ -151,7 +151,7 @@ Fermer ensuite le terminal (les variables disparaissent avec lui).
    tests de fumée, pas pour de vrais utilisateurs).
 2. Resend → **API Keys → Create** : permission *Sending access*, limitée au domaine. La clé
    (`re_…`) n'est affichée qu'une fois : la saisir directement dans Render (étape 3).
-3. `EMAIL_FROM` : `AfrikaBnB <no-reply@votre-domaine>` (ou `AfrikaBnB <onboarding@resend.dev>` en test).
+3. `EMAIL_FROM` : `Afenyo <no-reply@votre-domaine>` (ou `Afenyo <onboarding@resend.dev>` en test).
 
 ## 3. Render (API)
 
@@ -321,7 +321,7 @@ Fonctionnement et limites :
 | `SUPABASE_URL` | `<À_REMPLACER_https://ref.supabase.co>` | Supabase → Project Settings → API |
 | `SUPABASE_SERVICE_ROLE_KEY` | `<À_REMPLACER_CLE_SERVICE_ROLE>` | Supabase → Project Settings → API (secret) |
 | `RESEND_API_KEY` | `<À_REMPLACER_re_…>` | Resend → API Keys |
-| `EMAIL_FROM` | `<À_REMPLACER_AfrikaBnB <no-reply@domaine>>` | Domaine vérifié dans Resend |
+| `EMAIL_FROM` | `<À_REMPLACER_Afenyo <no-reply@domaine>>` | Domaine vérifié dans Resend |
 | `CORS_ORIGIN` | `<À_REMPLACER_https://projet.vercel.app>` | Vercel → Project → Domains |
 | `APP_URL` | idem `CORS_ORIGIN` | Vercel → Project → Domains |
 | `PAYMENTS_ENABLED` / `PAYMENT_PROVIDER` | `false` / `cinetpay` | `render.yaml` (étape 8 pour activer) |

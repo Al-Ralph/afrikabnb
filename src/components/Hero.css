@@ -1,218 +1,145 @@
+/* Accueil : un seul aplat cacao, face à la photo ; le bandeau reste pâle. */
 .hero {
-  position: relative;
+  background: var(--color-primary-soft);
 }
 
-.hero,
-.hero__search {
-  --hero-overlap: 44px;
+.hero__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: clamp(460px, calc(100svh - var(--header-h) - 190px), 640px);
 }
 
-/* Scène photo : repli = aplat lagune nocturne si l'image ne charge pas. */
-.hero__stage {
+/* Au-dessus du bandeau : le calendrier et les voyageurs s'ouvrent par-dessus. */
+.hero__panel {
   position: relative;
-  isolation: isolate;
+  z-index: 5;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: clamp(560px, 86vh, 780px);
-  padding: calc(var(--header-h) + var(--space-7)) var(--gutter) calc(var(--hero-overlap) + var(--space-8));
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-7) var(--space-6)
+    max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero__media {
+  position: relative;
   overflow: hidden;
-  color: #f5f7f3;
-  background-color: #12322a;
+  background: var(--color-brand);
 }
 
 .hero__photo {
   position: absolute;
   inset: 0;
-  z-index: -2;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 40%;
-  animation: hero-photo-settle 1800ms var(--ease-out) both;
-}
-
-@keyframes hero-photo-settle {
-  from {
-    transform: scale(1.06);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-/* Voile neutre : garantit le contraste du texte quel que soit le recadrage. */
-.hero__scrim {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, rgba(6, 14, 11, 0.55) 0%, rgba(6, 14, 11, 0) 26%),
-    linear-gradient(90deg, rgba(6, 14, 11, 0.72) 0%, rgba(6, 14, 11, 0.38) 52%, rgba(6, 14, 11, 0.12) 100%),
-    linear-gradient(0deg, rgba(6, 14, 11, 0.6) 0%, rgba(6, 14, 11, 0) 55%);
-}
-
-.hero__content {
-  width: 100%;
-  max-width: calc(var(--page-max) - 2 * var(--gutter));
-  margin: 0 auto;
-}
-
-.hero__content > * {
-  animation: hero-rise 700ms var(--ease-out) both;
-}
-
-.hero__content > :nth-child(2) {
-  animation-delay: 80ms;
-}
-
-.hero__content > :nth-child(3) {
-  animation-delay: 160ms;
-}
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-
-.hero__title {
-  max-width: 21ch;
-  margin: 0 0 var(--space-5);
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: var(--tracking-display);
-  color: #f5f7f3;
-}
-
-.hero__lead {
-  max-width: 46ch;
-  margin: 0 0 var(--space-6);
-  font-size: clamp(1rem, 1.4vw, 1.1875rem);
-  line-height: 1.5;
-  color: rgba(245, 247, 243, 0.92);
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.hero__cta {
-  min-height: 48px;
-  padding: 0 var(--space-6);
-  font-size: var(--text-base);
-}
-
-/* Sur la photo, le vert clair du thème sombre ne s'applique pas : vert lagune fixe. */
-.hero .hero__cta.btn--primary {
-  background: #0b5d46;
-  color: #fff;
-}
-
-.hero .hero__cta.btn--primary:hover {
-  background: #0e7357;
-}
-
-.hero__cta--ghost {
-  border-color: rgba(245, 247, 243, 0.6);
-  color: #f5f7f3;
-  background: transparent;
-}
-
-.hero__cta--ghost:hover {
-  border-color: #f5f7f3;
-  background: rgba(255, 255, 255, 0.12);
-  color: #f5f7f3;
-}
-
-.hero :focus-visible,
-.hero__credit a:focus-visible {
-  outline-color: #f5f7f3;
+  /* Cadrage sur la mer et la côte plutôt que sur les cultures. */
+  transform: scale(1.55);
+  transform-origin: 70% 0;
 }
 
 .hero__credit {
   position: absolute;
-  right: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
-  bottom: calc(var(--hero-overlap) + 28px + var(--space-4));
-  margin: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-brand);
+  color: #fff;
   font-size: var(--text-xs);
-  color: rgba(245, 247, 243, 0.82);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
-.hero__credit a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgba(245, 247, 243, 0.45);
+/* --- Bandeau « Woezon » ----------------------------------------------------- */
+.hero__band {
+  overflow: hidden;
+  padding: var(--space-5) 0 var(--space-2);
 }
 
-.hero__credit a:hover {
-  text-decoration-color: currentColor;
+.hero__track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee 48s linear infinite;
 }
 
-/* Recherche ancrée à cheval sur le bas de la photo. */
-.hero__search {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  max-width: calc(980px + 2 * var(--gutter));
-  margin: calc(-1 * var(--hero-overlap) - 28px) auto 0;
-  padding: 0 var(--gutter);
+.hero__line {
+  display: flex;
+  flex-shrink: 0;
 }
 
-@media (max-width: 1100px) {
-  .hero__credit {
-    bottom: auto;
-    top: calc(var(--header-h) + var(--space-2));
+.hero__word {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.6vw, 68px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: var(--color-primary);
+}
+
+/* L'étoile du drapeau, en ambre. */
+.hero__star {
+  width: 0.42em;
+  height: 0.42em;
+  margin: 0 0.4em;
+  background: var(--color-amber);
+  clip-path: var(--star);
+}
+
+@keyframes hero-marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 
-@media (max-width: 768px) {
-  .hero,
-  .hero__search {
-    --hero-overlap: 24px;
-  }
+.hero__lead {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--space-5);
+  color: var(--color-text);
+  font-size: var(--text-md);
+}
 
-  .hero__stage {
+.hero :focus-visible {
+  outline-color: var(--color-amber);
+}
+
+@media (max-width: 900px) {
+  .hero__split {
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
-    padding-top: calc(var(--header-h) + var(--space-8));
-    padding-bottom: calc(var(--hero-overlap) + var(--space-7));
   }
 
-  .hero__photo {
-    object-position: 35% 50%;
-  }
-
-  .hero__scrim {
-    background:
-      linear-gradient(180deg, rgba(6, 14, 11, 0.6) 0%, rgba(6, 14, 11, 0.25) 35%, rgba(6, 14, 11, 0.7) 100%);
+  .hero__panel {
+    gap: var(--space-5);
+    padding: var(--space-6) var(--gutter);
   }
 
   .hero__title {
-    font-size: clamp(2.25rem, 9.5vw, 3rem);
-    margin-bottom: var(--space-4);
+    font-size: clamp(1.75rem, 9.4vw, 3.5rem);
   }
 
-  .hero__lead {
-    margin-bottom: var(--space-5);
+  .hero__media {
+    aspect-ratio: 16 / 9;
   }
+}
 
-  .hero__cta {
-    flex: 1 1 auto;
-  }
-
-  .hero__search {
-    margin-top: calc(-1 * var(--hero-overlap));
-  }
-
-  .hero__credit {
-    left: var(--gutter);
-    right: auto;
-    top: calc(var(--header-h) + var(--space-1));
+/* Mouvement réduit : la ligne reste immobile, calée à gauche. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__track {
+    padding-left: var(--gutter);
+    animation: none;
   }
 }

@@ -50,7 +50,7 @@ export function formatDayInPage(page, iso) {
 // ni Google Maps, donc aucune dépendance tierce).
 export async function openPage(page, path, { cookies = "refuse" } = {}) {
   await page.goto(path);
-  await expect(page.getByRole("link", { name: "AfrikaBnB — accueil" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Afenyo — accueil" })).toBeVisible();
   const banner = page.getByRole("dialog", { name: "Cookies et traceurs" });
   if (await banner.isVisible()) {
     await banner.getByRole("button", { name: cookies === "accept" ? "Tout accepter" : "Tout refuser" }).click();

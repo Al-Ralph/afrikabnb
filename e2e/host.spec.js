@@ -10,7 +10,7 @@ test.describe("Espace hôte", () => {
   test("création d'une annonce avec photo, visible dans « Mes annonces », puis suppression", async ({ page }) => {
     const title = `Case E2E ${uniqueStamp()}`;
     await openPage(page, "/host");
-    await expect(page.getByRole("heading", { level: 1, name: "Devenez hôte sur AfrikaBnB" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Devenez hôte sur Afenyo" })).toBeVisible();
     await loginViaUi(page, HOST_ACCOUNT);
     await expect(page.getByRole("heading", { level: 1, name: "Mon espace hôte" })).toBeVisible();
 

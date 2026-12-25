@@ -29,7 +29,7 @@ test.describe("Administration", () => {
     await openPage(page, "/admin");
     await loginViaUi(page, GUEST_ACCOUNT);
     await expect(page.getByRole("heading", { level: 1, name: "Accès réservé" })).toBeVisible();
-    await expect(page.getByText("Cet espace est réservé aux administrateurs d’AfrikaBnB.")).toBeVisible();
+    await expect(page.getByText("Cet espace est réservé aux administrateurs d’Afenyo.")).toBeVisible();
     await expect(page.getByRole("tab", { name: "Utilisateurs" })).toHaveCount(0);
   });
 });

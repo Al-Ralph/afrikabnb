@@ -219,7 +219,7 @@ const PhotoGallery = ({ images, title }) => {
           <img
             src={img.url}
             srcSet={srcSetFor(img.url)}
-            sizes={i === 0 ? "(min-width: 1180px) 580px, 50vw" : "(min-width: 1180px) 290px, 25vw"}
+            sizes="(min-width: 1180px) 750px, 60vw"
             alt={altFor(img, i)}
             loading={i === 0 ? "eager" : "lazy"}
             fetchPriority={i === 0 ? "high" : undefined}

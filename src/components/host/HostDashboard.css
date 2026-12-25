@@ -61,7 +61,7 @@
 }
 
 .dashboard-rating .icon-star {
-  color: var(--color-accent-warm);
+  color: var(--color-primary);
 }
 
 .dashboard-pending {

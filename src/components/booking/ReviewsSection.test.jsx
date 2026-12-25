@@ -38,7 +38,7 @@ describe("ReviewsSection", () => {
     renderSection();
     expect(await screen.findByText("Commentaire 5")).toBeInTheDocument();
     expect(api.getReviews).toHaveBeenCalledWith("7", { limit: 5, offset: 0 });
-    expect(screen.getByRole("heading", { name: /4\.3 · 7 avis/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /4,3\/5 · 7 avis/ })).toBeInTheDocument();
     expect(screen.getAllByRole("img", { name: "4 étoiles sur 5" })).toHaveLength(5);
 
     fireEvent.click(screen.getByRole("button", { name: "Voir plus d’avis" }));

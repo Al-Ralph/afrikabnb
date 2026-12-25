@@ -15,7 +15,7 @@ const CGU = () => (
           <h2>1. Objet</h2>
           <p>
             Les présentes Conditions Générales d’Utilisation (CGU) régissent l’accès et l’usage du
-            site AfrikaBnB, plateforme de démonstration de marketplace de location courte durée.
+            site Afenyo, plateforme de démonstration de marketplace de location courte durée.
           </p>
           <p>
             <strong>Aucune Condition Générale de Vente (CGV) opérationnelle</strong> n’est proposée :
@@ -36,7 +36,7 @@ const CGU = () => (
         <section className="legal-section">
           <h2>3. Description du service</h2>
           <p>
-            AfrikaBnB présente des annonces (réelles ou fictives selon le mode démo), un compte
+            Afenyo présente des annonces (réelles ou fictives selon le mode démo), un compte
             utilisateur (e-mail / mot de passe), une recherche de destination et, selon
             configuration et consentement, des services cartographiques.
           </p>
@@ -58,7 +58,7 @@ const CGU = () => (
             devise sont indicatifs. Les dates restent réservées pendant ce délai ; à défaut de
             paiement confirmé par le prestataire à l’échéance, la réservation est annulée
             automatiquement et les dates sont libérées. Le paiement est saisi sur la page de
-            CinetPay : AfrikaBnB ne reçoit ni ne conserve vos identifiants Mobile Money.
+            CinetPay : Afenyo ne reçoit ni ne conserve vos identifiants Mobile Money.
           </p>
           <p>
             <strong>Annulation et remboursement</strong> : une réservation payée peut être annulée

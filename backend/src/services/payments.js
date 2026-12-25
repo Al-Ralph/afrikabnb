@@ -196,7 +196,7 @@ export async function startPayment({ bookingId, user, guestToken, lang }, deps) 
       amount: Number(payment.amount),
       currency: payment.currency,
       // CinetPay : pas de caractères spéciaux (# / $ _ &) dans la description.
-      description: `Reservation AfrikaBnB ${booking.id.replace(/[^A-Za-z0-9]/g, "").slice(-10)}`,
+      description: `Reservation Afenyo ${booking.id.replace(/[^A-Za-z0-9]/g, "").slice(-10)}`,
       notifyUrl: `${settings.apiUrl}/api/payments/cinetpay/notify`,
       returnUrl: `${settings.apiUrl}/api/payments/return?tx=${payment.transactionId}`,
       lang,

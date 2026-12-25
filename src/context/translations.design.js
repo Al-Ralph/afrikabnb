@@ -14,9 +14,10 @@ export const designTranslations = {
         current: "Thème : {mode}",
       },
       hero: {
-        photoAlt: "Vue aérienne de Lomé : la lagune serpente vers la plage du golfe de Guinée.",
         place: "Lomé, Togo, vue du ciel",
         photoBy: "Photo {name} / Unsplash",
+        title: "Séjours chez l’habitant, de Lomé à Zanzibar",
+        lead: "« Woezon » veut dire bienvenue, en éwé. Des hôtes vous ouvrent leur maison.",
       },
       home: {
         listingsTitle: "Séjours à découvrir",
@@ -30,7 +31,7 @@ export const designTranslations = {
         keyFacts: "Le logement en bref",
         petsOk: "Animaux acceptés",
         petsNo: "Animaux non acceptés",
-        hostRole: "Hôte sur AfrikaBnB",
+        hostRole: "Hôte sur Afenyo",
         location: "Emplacement",
       },
       favorites: {
@@ -60,9 +61,10 @@ export const designTranslations = {
         current: "Theme: {mode}",
       },
       hero: {
-        photoAlt: "Aerial view of Lomé: the lagoon winds towards the Gulf of Guinea beach.",
         place: "Lomé, Togo, from the sky",
         photoBy: "Photo {name} / Unsplash",
+        title: "Stay with locals, from Lomé to Zanzibar",
+        lead: "“Woezon” means welcome, in Ewe. Local hosts open their homes to you.",
       },
       home: {
         listingsTitle: "Stays to discover",
@@ -76,7 +78,7 @@ export const designTranslations = {
         keyFacts: "At a glance",
         petsOk: "Pets allowed",
         petsNo: "No pets",
-        hostRole: "Host on AfrikaBnB",
+        hostRole: "Host on Afenyo",
         location: "Location",
       },
       favorites: {
@@ -106,9 +108,10 @@ export const designTranslations = {
         current: "Tema: {mode}",
       },
       hero: {
-        photoAlt: "Vista aérea de Lomé: la laguna serpentea hacia la playa del golfo de Guinea.",
         place: "Lomé, Togo, desde el cielo",
         photoBy: "Foto {name} / Unsplash",
+        title: "Alójate con locales, de Lomé a Zanzíbar",
+        lead: "«Woezon» significa bienvenido, en ewe. Anfitriones locales te abren su casa.",
       },
       home: {
         listingsTitle: "Estancias por descubrir",
@@ -122,7 +125,7 @@ export const designTranslations = {
         keyFacts: "En resumen",
         petsOk: "Se admiten mascotas",
         petsNo: "No se admiten mascotas",
-        hostRole: "Anfitrión en AfrikaBnB",
+        hostRole: "Anfitrión en Afenyo",
         location: "Ubicación",
       },
       favorites: {
@@ -152,9 +155,10 @@ export const designTranslations = {
         current: "Darstellung: {mode}",
       },
       hero: {
-        photoAlt: "Luftaufnahme von Lomé: Die Lagune schlängelt sich zum Strand am Golf von Guinea.",
         place: "Lomé, Togo, von oben",
         photoBy: "Foto {name} / Unsplash",
+        title: "Bei Gastgebern wohnen, von Lomé bis Sansibar",
+        lead: "„Woezon“ heißt Willkommen, auf Ewe. Gastgeber vor Ort öffnen Ihnen ihr Zuhause.",
       },
       home: {
         listingsTitle: "Unterkünfte entdecken",
@@ -168,7 +172,7 @@ export const designTranslations = {
         keyFacts: "Auf einen Blick",
         petsOk: "Haustiere erlaubt",
         petsNo: "Keine Haustiere",
-        hostRole: "Gastgeber auf AfrikaBnB",
+        hostRole: "Gastgeber auf Afenyo",
         location: "Lage",
       },
       favorites: {
@@ -198,9 +202,10 @@ export const designTranslations = {
         current: "Tema: {mode}",
       },
       hero: {
-        photoAlt: "Vista aérea de Lomé: a lagoa serpenteia até a praia do golfo da Guiné.",
         place: "Lomé, Togo, vista do céu",
         photoBy: "Foto {name} / Unsplash",
+        title: "Fique com locais, de Lomé a Zanzibar",
+        lead: "«Woezon» significa bem-vindo, em ewe. Anfitriões locais abrem-lhe a sua casa.",
       },
       home: {
         listingsTitle: "Estadias para descobrir",
@@ -214,7 +219,7 @@ export const designTranslations = {
         keyFacts: "Em resumo",
         petsOk: "Aceita animais",
         petsNo: "Não aceita animais",
-        hostRole: "Anfitrião na AfrikaBnB",
+        hostRole: "Anfitrião na Afenyo",
         location: "Localização",
       },
       favorites: {

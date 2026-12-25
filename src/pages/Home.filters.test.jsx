@@ -18,7 +18,7 @@ vi.mock("../api/client", async () => {
   const actual = await vi.importActual("../api/client");
   return { ...actual, api: { getListings: vi.fn() } };
 });
-vi.mock("../components/Hero", () => ({ default: () => <div>Hero</div> }));
+vi.mock("../components/Hero", () => ({ default: ({ children }) => <div>{children}</div> }));
 vi.mock("../components/Footer", () => ({ default: () => <footer>Footer</footer> }));
 vi.mock("../components/SearchBar", () => ({ default: () => <div>SearchBar</div> }));
 

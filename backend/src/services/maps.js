@@ -8,7 +8,7 @@ const nominatim = axios.create({
   baseURL: "https://nominatim.openstreetmap.org",
   timeout: 5000,
   maxRedirects: 0,
-  headers: { "User-Agent": "AfrikaBnB-API/1.0 (geocoding backend)" },
+  headers: { "User-Agent": "Afenyo-API/1.0 (geocoding backend)" },
 });
 
 export async function geocode({ address, limit }) {

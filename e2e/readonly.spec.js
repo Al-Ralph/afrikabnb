@@ -18,7 +18,7 @@ const GALLERY_LISTING = { id: "seed-dakar-seaside-villa", title: "Seaside Villa 
 test.describe("Lecture seule", { tag: "@readonly" }, () => {
   test("l'accueil affiche le titre et des cartes d'annonces sans erreur console", async ({ page, consoleErrors }) => {
     await openPage(page, "/");
-    await expect(page.getByRole("heading", { level: 1, name: "Des séjours d'exception, partout en Afrique." })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Séjours chez l’habitant, de Lomé à Zanzibar" })).toBeVisible();
     await expect(listingsRegion(page).getByRole("heading", { name: "Séjours à découvrir" })).toBeVisible();
     await expect(listingCards(page).first()).toBeVisible();
     await expect(listingsRegion(page).getByText(/^\d+ logements?$/)).toBeVisible();
@@ -159,7 +159,7 @@ test.describe("Lecture seule", { tag: "@readonly" }, () => {
     await page.getByRole("button", { name: "Langue" }).click();
     await page.getByRole("menuitem", { name: "English" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { level: 1, name: "Exceptional stays, all across Africa." })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Stay with locals, from Lomé to Zanzibar" })).toBeVisible();
     await expect(page.getByRole("banner").getByRole("button", { name: "Log in", exact: true })).toBeVisible();
 
     await page.getByRole("button", { name: "Language" }).click();
@@ -187,7 +187,7 @@ test.describe("Lecture seule", { tag: "@readonly" }, () => {
     await expect(page.getByRole("heading", { level: 1, name: "Page introuvable" })).toBeVisible();
     await page.getByRole("link", { name: "Retour à l’accueil" }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Des séjours d'exception, partout en Afrique." })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Séjours chez l’habitant, de Lomé à Zanzibar" })).toBeVisible();
   });
 
   test("le mode sombre s'applique, persiste et ne provoque pas d'erreur console", async ({ page, consoleErrors }) => {

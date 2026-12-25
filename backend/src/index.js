@@ -106,7 +106,7 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 const server = app.listen(config.port, () => {
-  logger.info(`AfrikaBnB API listening on http://localhost:${config.port}`);
+  logger.info(`Afenyo API listening on http://localhost:${config.port}`);
 });
 
 // Réconciliation périodique des paiements (PAYMENTS_ENABLED, hors NODE_ENV=test) : non bloquante.

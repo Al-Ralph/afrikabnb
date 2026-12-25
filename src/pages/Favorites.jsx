@@ -20,7 +20,7 @@ const Favorites = () => {
   } else if (!user) {
     content = (
       <EmptyState
-        icon="heart"
+        icon="bookmark"
         title={t("ui.favorites.loginTitle")}
         action={
           <button type="button" className="btn btn--primary" onClick={openAuth}>
@@ -34,7 +34,7 @@ const Favorites = () => {
   } else if (error && favorites.length === 0) {
     content = (
       <EmptyState
-        icon="heart"
+        icon="bookmark"
         tone="danger"
         role="alert"
         action={
@@ -49,7 +49,7 @@ const Favorites = () => {
   } else if (favorites.length === 0) {
     content = (
       <EmptyState
-        icon="heart"
+        icon="bookmark"
         title={t("ui.favorites.emptyTitle")}
         action={
           <Link to="/" className="btn btn--primary">

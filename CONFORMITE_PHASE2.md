@@ -1,4 +1,4 @@
-# Livrable Phase 2 — Conformité légale AfrikaBnB
+# Livrable Phase 2 — Conformité légale Afenyo
 
 Date : 19 octobre 2026 — mis à jour le 21 octobre 2026 (voir « Mise à jour du 21/10/2026 »)  
 Cas : marketplace location **démo**, auto-entrepreneur solo (CA ≈ 0), pas d’hébergeur prod → champs **[À COMPLÉTER]** dans les pages.

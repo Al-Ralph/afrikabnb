@@ -84,12 +84,12 @@ export function createPaymentsController({ settings, provider, db, appUrl }) {
         });
         res.type("html").send(`<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paiement simulé – AfrikaBnB</title></head>
-<body style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#1d2b25;">
+<title>Paiement simulé – Afenyo</title></head>
+<body style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:40px auto;padding:0 16px;color:#24130c;">
 <h1 style="font-size:22px;">Paiement simulé (développement)</h1>
 <p>Aucun paiement réel : cette page remplace le guichet CinetPay hors production.</p>
 <p>Montant : <strong data-testid="fake-amount">${escapeHtml(formatAmount(payment.amount, payment.currency))}</strong></p>
-<p style="font-size:12px;color:#5b6b64;">Transaction ${tx} — statut ${escapeHtml(payment.status)}</p>
+<p style="font-size:12px;color:#65503f;">Transaction ${tx} — statut ${escapeHtml(payment.status)}</p>
 <form method="post" action="/api/payments/fake/${tx}/simulate">
 <input type="hidden" name="outcome" value="accepted">
 <button type="submit" style="padding:12px 18px;margin:8px 0;">Simuler un paiement accepté</button>

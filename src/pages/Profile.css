@@ -116,7 +116,6 @@
   width: 64px;
   height: 64px;
   overflow: hidden;
-  border-radius: 50%;
   background: var(--color-primary-soft);
   color: var(--color-primary);
   font-family: var(--font-display);
@@ -339,11 +338,11 @@
 }
 
 .review-star--on {
-  color: var(--color-accent-warm);
+  color: var(--color-primary);
 }
 
 .review-star:hover {
-  color: var(--color-accent-warm);
+  color: var(--color-primary);
   transform: scale(1.1);
 }
 

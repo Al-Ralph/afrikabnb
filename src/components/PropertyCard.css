@@ -1,26 +1,55 @@
-/* Carte d'annonce : la photo porte la carte, pas de boîte ni d'ombre au repos. */
+/* Carte d'annonce. Le lieu en grand, la photo, puis le logement et sa note. */
 .property-card {
+  --card-head: 88px;
   position: relative;
+  height: 100%;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-border);
   color: var(--color-text);
 }
 
-.property-card-link {
+.property-card-link,
+.property-card-link:hover {
   display: block;
   color: inherit;
   text-decoration: none;
-  border-radius: var(--radius-md);
 }
 
-.property-card-link:hover {
-  text-decoration: none;
-  color: inherit;
+.property-card-location {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: var(--card-head);
+  margin: 0;
+  padding: 0 60px 0 var(--space-4);
+  line-height: 1.2;
+}
+
+.property-card-place,
+.property-card-region,
+.property-card-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.property-card-place {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.property-card-region {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .property-card-image-wrap {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: var(--radius-md);
   background: var(--color-surface-2);
 }
 
@@ -29,7 +58,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 700ms var(--ease-out), filter var(--dur-slow) var(--ease-std);
+  transition: transform 700ms var(--ease-out);
 }
 
 .property-card-image--empty {
@@ -41,144 +70,98 @@
   transform: scale(1.04);
 }
 
-.property-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-top: var(--space-3);
+/* Étiquette de prix, comme au marché. */
+.property-card-price {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: 1.2;
 }
 
-.property-card-head {
+.property-card-price strong {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.property-card-body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-}
-
-.property-card-location {
-  min-width: 0;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-base);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: var(--tracking-tight);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.property-card-rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text);
-}
-
-.property-card-rating .icon-star {
-  color: var(--color-text);
-  transform: translateY(-1px);
-}
-
-.property-card-reviews {
-  font-weight: 400;
-  color: var(--color-text-muted);
+  padding: var(--space-3) var(--space-4) var(--space-4);
 }
 
 .property-card-title {
+  min-width: 0;
   margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.property-card-price {
-  margin: var(--space-1) 0 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.property-card-price strong {
   font-size: var(--text-base);
+}
+
+.property-card-rating {
+  flex-shrink: 0;
+  margin: 0;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--color-text);
 }
 
-/* Favori : pastille sur la photo */
+.property-card-reviews {
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.property-card-reviews + .property-card-reviews {
+  margin-left: 4px;
+}
+
+/* Marque-page dans l'angle du bloc. */
 .property-card-favorite {
   position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
+  top: calc((var(--card-head) - 44px) / 2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #121a17;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-  transition: transform var(--dur) var(--ease-out), color var(--dur) var(--ease-std);
-}
-
-.property-card-favorite svg {
-  width: 20px;
-  height: 20px;
+  background: none;
+  color: inherit;
+  transition: transform var(--dur) var(--ease-out);
 }
 
 .property-card-favorite:hover {
-  transform: scale(1.08);
-  color: #b5461e;
-}
-
-.property-card-favorite:active {
-  transform: scale(0.94);
-}
-
-.property-card-favorite--active,
-.property-card-favorite--active:hover {
-  color: #b5461e;
+  transform: translateY(2px);
 }
 
 .property-card-favorite--active svg {
-  animation: favorite-pop 360ms var(--ease-out);
+  animation: favorite-drop 360ms var(--ease-out);
 }
 
-@keyframes favorite-pop {
-  40% {
-    transform: scale(1.25);
+@keyframes favorite-drop {
+  from {
+    transform: translateY(-10px);
   }
 }
 
-.property-card-link:focus-visible {
-  outline: none;
-}
-
-.property-card-link:focus-visible .property-card-image-wrap {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
-}
-
+.property-card-link:focus-visible,
 .property-card-favorite:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px #0b5d46;
+  outline: 3px solid var(--color-focus);
+  outline-offset: -3px;
 }
 
-/* --- Mini-carrousel de photos (annonces à plusieurs photos) ------------------- */
-/* Calque de la taille de la photo (4:3) : flèches et points au-dessus du lien. */
+/* --- Plusieurs photos --------------------------------------------------------- */
+/* Calque de la taille de la photo : flèches et repères au-dessus du lien. */
 .property-card-photos {
   position: absolute;
-  top: 0;
+  top: var(--card-head);
   left: 0;
   right: 0;
   aspect-ratio: 4 / 3;
@@ -188,29 +171,26 @@
 .property-card-arrow {
   position: absolute;
   top: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 48px;
   padding: 0;
   border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #121a17;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  background: var(--color-ink);
+  color: #fff;
   opacity: 0;
   pointer-events: auto;
   transform: translateY(-50%);
-  transition: opacity var(--dur) var(--ease-std), transform var(--dur-fast) var(--ease-std);
+  transition: opacity var(--dur) var(--ease-std);
 }
 
 .property-card-arrow--prev {
-  left: var(--space-3);
+  left: 0;
 }
 
 .property-card-arrow--next {
-  right: var(--space-3);
+  right: 0;
 }
 
 .property-card:hover .property-card-arrow,
@@ -218,14 +198,9 @@
   opacity: 1;
 }
 
-.property-card-arrow:hover {
-  transform: translateY(-50%) scale(1.06);
-}
-
 .property-card-arrow:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px #0b5d46;
+  outline: 3px solid #fff;
+  outline-offset: -5px;
 }
 
 /* Appareils tactiles : on glisse, pas de flèches. */
@@ -235,25 +210,22 @@
   }
 }
 
+/* Repères en segments, sur toute la largeur de la photo. */
 .property-card-dots {
   position: absolute;
-  left: 50%;
-  bottom: var(--space-3);
+  top: 0;
+  left: 0;
+  right: 0;
   display: flex;
-  gap: 5px;
-  transform: translateX(-50%);
+  gap: 2px;
 }
 
 .property-card-dots span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.35);
-  transition: background-color var(--dur) var(--ease-std), transform var(--dur) var(--ease-out);
+  flex: 1;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.35);
 }
 
 .property-card-dots span.is-active {
-  background: #ffffff;
-  transform: scale(1.2);
+  background: #fff;
 }

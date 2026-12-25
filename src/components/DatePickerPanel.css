@@ -20,30 +20,26 @@
 .date-picker-modes {
   display: flex;
   gap: var(--space-1);
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto var(--space-5);
-  padding: var(--space-1);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
+  margin: 0 0 var(--space-5);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .date-picker-mode {
   min-height: 40px;
-  padding: 0 var(--space-5);
+  margin-bottom: -1px;
+  padding: 0 var(--space-4);
   border: none;
-  border-radius: var(--radius-pill);
+  border-bottom: 4px solid transparent;
   background: transparent;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
-  transition: background-color var(--dur) var(--ease-std), color var(--dur) var(--ease-std);
+  transition: border-color var(--dur) var(--ease-std), color var(--dur) var(--ease-std);
 }
 
 .date-picker-mode--active {
-  background: var(--color-surface);
+  border-color: var(--color-primary);
   color: var(--color-text);
-  box-shadow: var(--shadow-sm);
 }
 
 .date-picker-mode:hover:not(.date-picker-mode--active) {
@@ -81,7 +77,6 @@
   height: 40px;
   padding: 0;
   border: none;
-  border-radius: 50%;
   background: transparent;
   color: var(--color-text);
   font-size: 1.4rem;
@@ -118,7 +113,6 @@
   margin: 0 auto;
   padding: 0;
   border: none;
-  border-radius: 50%;
   background: transparent;
   color: var(--color-text);
   font-size: var(--text-sm);
@@ -152,18 +146,6 @@
   background: var(--color-primary);
   color: var(--color-on-primary);
   font-weight: 700;
-}
-
-.date-picker-cell--start {
-  border-radius: 50% 0 0 50%;
-}
-
-.date-picker-cell--end {
-  border-radius: 0 50% 50% 0;
-}
-
-.date-picker-cell--start.date-picker-cell--end {
-  border-radius: 50%;
 }
 
 .date-picker-cell--booked {

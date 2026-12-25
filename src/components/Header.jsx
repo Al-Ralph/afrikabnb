@@ -8,9 +8,13 @@ import ThemeToggle from "./ThemeToggle";
 import AuthModal from "./AuthModal";
 import "./Header.css";
 
-const LocationIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="header-logo-icon">
-    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+// « a » : panse blanche à l'étoile cacao, fût mangue, sur carré cacao (même tracé que public/icon.svg).
+const LogoMark = () => (
+  <svg viewBox="0 0 512 512" className="header-logo-icon">
+    <path fill="var(--color-brand)" d="M0 0h512v512H0z" />
+    <path fill="var(--color-amber)" d="M312 116h84v280h-84z" />
+    <path fill="#fff" d="M232 116a140 140 0 1 0 0 280h80V116z" />
+    <path fill="var(--color-brand)" d="M228 170L248.7 233.6L315.5 233.6L261.4 272.9L282.1 336.4L228 297.1L173.9 336.4L194.6 272.9L140.5 233.6L207.3 233.6z" />
   </svg>
 );
 
@@ -30,21 +34,12 @@ const UserIcon = () => (
 );
 
 const Header = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const triggerRef = useRef(null);
   const { t } = useLanguage();
   const { user, logout, authOpen, authMode, openAuth, closeAuth } = useAuth();
   const { pathname } = useLocation();
-  const overHero = pathname === "/";
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > (overHero ? 48 : 10));
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [overHero]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -131,16 +126,17 @@ const Header = () => {
 
   return (
     <>
-      <header className={`header ${overHero ? "header--over-hero" : ""} ${scrolled ? "header--scrolled" : ""}`}>
+      <header className="header">
         <div className="header-inner">
-          <Link to="/" className="header-logo" aria-label="AfrikaBnB — accueil">
+          <Link to="/" className="header-logo" aria-label="Afenyo — accueil">
             <span className="header-logo-icon-wrap" aria-hidden="true">
-              <LocationIcon />
+              <LogoMark />
             </span>
-            <span className="header-logo-text">AfrikaBnB</span>
+            <span className="header-logo-text">afenyo</span>
           </Link>
           <nav className="header-nav" aria-label="Navigation principale">
-            <Link to="/host" className="header-link">{t("header.becomeHost")}</Link>
+            <Link to="/carte" className="header-link">{t("header.map")}</Link>
+            <Link to="/host" className="header-link header-link--last">{t("header.becomeHost")}</Link>
             <ThemeToggle />
             <LanguageSelector />
             <CurrencySelector />
@@ -164,13 +160,13 @@ const Header = () => {
               </div>
             ) : (
               <>
-                <button type="button" className="header-btn header-btn-outline header-login-btn" onClick={() => openAuth("login")}>
+                <button type="button" className="header-btn header-login-btn" onClick={() => openAuth("login")}>
                   {t("header.login")}
                 </button>
-                <div className="header-user-group header-user-menu-wrap" ref={menuRef}>
+                <div className="header-user-menu-wrap" ref={menuRef}>
                   <button
                     type="button"
-                    className="header-icon-btn"
+                    className="header-btn header-menu-btn"
                     aria-label={t("header.menu")}
                     aria-expanded={menuOpen}
                     aria-controls="header-user-menu"
@@ -178,9 +174,7 @@ const Header = () => {
                     ref={triggerRef}
                   >
                     <MenuIcon />
-                  </button>
-                  <button type="button" className="header-icon-btn header-icon-btn-user" aria-label={t("header.profile")} onClick={() => openAuth("login")}>
-                    <UserIcon />
+                    <span>{t("header.menu")}</span>
                   </button>
                   {dropdown}
                 </div>

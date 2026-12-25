@@ -387,7 +387,7 @@ test("e-mail hôte : fiche de contact échappée, marquée comme saisie par le v
     guestAccount: false,
   });
   assert.equal(mail.html.includes("<script>"), false);
-  assert.match(mail.text, /réservation sans compte AfrikaBnB, non vérifiées/);
+  assert.match(mail.text, /réservation sans compte Afenyo, non vérifiées/);
   assert.match(mail.text, /E-mail : ama@example\.com/);
   assert.match(mail.text, /Téléphone : \+228 90 00 00 00/);
   assert.match(mail.text, /Pays : Togo/);

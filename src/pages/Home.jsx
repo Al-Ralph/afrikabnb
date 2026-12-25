@@ -91,11 +91,9 @@ const Home = () => {
   return (
     <>
       <main className="home">
-        <Hero />
-        {/* Recherche à cheval sur le bas de la photo (styles dans Hero.css). */}
-        <div className="hero__search">
+        <Hero>
           <SearchBar />
-        </div>
+        </Hero>
 
         <section className="home-content" id="listings-anchor" aria-labelledby="home-listings-title">
           <div className="home-listings-head">
@@ -132,48 +130,50 @@ const Home = () => {
               }}
             />
           )}
-          {!loading && useMock && (
-            <p className="listings-demo-banner" role="note">{t("home.demoBanner")}</p>
-          )}
-          {loading && <ListingGridSkeleton label={t("home.loading")} className="listings-skeleton" />}
-          {!loading && error && (
-            <EmptyState icon="compass" tone="danger" role="alert" title={t("ui.home.errorTitle")}>
-              <p>{t("home.error")}</p>
-            </EmptyState>
-          )}
-          {!loading && !error && listings.length === 0 && (
-            <EmptyState
-              icon="search"
-              role="status"
-              title={t("ui.home.emptyTitle")}
-              action={
-                <button type="button" className="btn btn--secondary" onClick={resetSearch}>
-                  {t("home.resetFilters")}
-                </button>
-              }
-            >
-              <p>{t("home.empty")}</p>
-            </EmptyState>
-          )}
-          {!loading && !error && listings.length > 0 && (
-            <ul className="listings-grid">
-              {listings.map((listing, index) => (
-                <li key={listing.id} className="listings-item" style={{ "--i": Math.min(index, 11) }}>
-                  <PropertyCard
-                    id={listing.id}
-                    location={listing.location}
-                    title={listing.title}
-                    price={listing.price}
-                    currency={listing.currency}
-                    rating={listing.rating}
-                    reviewCount={listing.reviewCount}
-                    image={listing.image}
-                    images={listing.images}
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
+          <div className="home-results">
+            {!loading && useMock && (
+              <p className="listings-demo-banner" role="note">{t("home.demoBanner")}</p>
+            )}
+            {loading && <ListingGridSkeleton label={t("home.loading")} className="listings-skeleton" />}
+            {!loading && error && (
+              <EmptyState icon="compass" tone="danger" role="alert" title={t("ui.home.errorTitle")}>
+                <p>{t("home.error")}</p>
+              </EmptyState>
+            )}
+            {!loading && !error && listings.length === 0 && (
+              <EmptyState
+                icon="search"
+                role="status"
+                title={t("ui.home.emptyTitle")}
+                action={
+                  <button type="button" className="btn btn--secondary" onClick={resetSearch}>
+                    {t("home.resetFilters")}
+                  </button>
+                }
+              >
+                <p>{t("home.empty")}</p>
+              </EmptyState>
+            )}
+            {!loading && !error && listings.length > 0 && (
+              <ul className="listings-grid">
+                {listings.map((listing, index) => (
+                  <li key={listing.id} className="listings-item" style={{ "--i": Math.min(index, 11) }}>
+                    <PropertyCard
+                      id={listing.id}
+                      location={listing.location}
+                      title={listing.title}
+                      price={listing.price}
+                      currency={listing.currency}
+                      rating={listing.rating}
+                      reviewCount={listing.reviewCount}
+                      image={listing.image}
+                      images={listing.images}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </section>
       </main>
       <Footer />

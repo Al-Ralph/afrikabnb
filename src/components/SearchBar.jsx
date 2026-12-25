@@ -8,30 +8,6 @@ import { formatDateShort } from "../utils/dateUtils";
 import { pluralize } from "../utils/plural";
 import "./SearchBar.css";
 
-const PinIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-  </svg>
-);
-
-const CalendarIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-    <line x1="16" y1="2" x2="16" y2="6"/>
-    <line x1="8" y1="2" x2="8" y2="6"/>
-    <line x1="3" y1="10" x2="21" y2="10"/>
-  </svg>
-);
-
-const UsersIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-    <circle cx="9" cy="7" r="4"/>
-    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-  </svg>
-);
-
 const SearchIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <circle cx="11" cy="11" r="8"/>
@@ -65,6 +41,19 @@ const SearchBar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Échap ferme le panneau ouvert et rend le focus au champ (le panneau recouvre le suivant).
+  useEffect(() => {
+    if (!datesOpen && !guestsOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key !== "Escape") return;
+      (datesOpen ? datesRef : guestsRef).current?.querySelector(".search-input-btn")?.focus();
+      setDatesOpen(false);
+      setGuestsOpen(false);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [datesOpen, guestsOpen]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setDatesOpen(false);
@@ -77,18 +66,20 @@ const SearchBar = () => {
     [setSearchParams]
   );
 
-  const datesLabel =
-    searchParams.checkIn && searchParams.checkOut
+  const hasDates = Boolean(searchParams.checkIn && searchParams.checkOut);
+  const datesLabel = hasDates
       ? `${formatDateShort(searchParams.checkIn, language)} - ${formatDateShort(searchParams.checkOut, language)}`
       : t("searchBar.dates");
 
-  const guestsLabel = formatGuestsSummary(t, language, searchParams) || t("searchBar.guests");
+  const guestsSummary = formatGuestsSummary(t, language, searchParams);
+  const guestsLabel = guestsSummary || t("searchBar.guests");
 
+  // Une phrase à compléter : « Je vais à … à ces dates … avec … ».
   return (
     <form className="search-bar" onSubmit={handleSubmit}>
       <div className="search-bar-inner">
         <div className="search-field">
-          <span className="search-field-icon"><PinIcon /></span>
+          <span className="search-field-label" aria-hidden="true">{t("searchBar.goTo")}</span>
           <PlacesAutocompleteInput
             value={searchParams.where}
             onChange={handleWhereChange}
@@ -97,12 +88,13 @@ const SearchBar = () => {
             aria-label={t("searchBar.destination")}
           />
         </div>
-        <div className="search-divider" />
         <div className="search-field search-field--clickable" ref={datesRef}>
-          <span className="search-field-icon"><CalendarIcon /></span>
+          <span className="search-field-label" id="search-dates-label">{t("searchBar.onDates")}</span>
           <button
             type="button"
-            className="search-input search-input-btn"
+            id="search-dates-value"
+            aria-labelledby="search-dates-label search-dates-value"
+            className={`search-input search-input-btn${hasDates ? "" : " search-input-btn--empty"}`}
             onClick={() => { setDatesOpen(!datesOpen); setGuestsOpen(false); }}
             aria-expanded={datesOpen}
             aria-haspopup="dialog"
@@ -122,12 +114,13 @@ const SearchBar = () => {
             </div>
           )}
         </div>
-        <div className="search-divider" />
         <div className="search-field search-field--clickable" ref={guestsRef}>
-          <span className="search-field-icon"><UsersIcon /></span>
+          <span className="search-field-label" id="search-guests-label">{t("searchBar.with")}</span>
           <button
             type="button"
-            className="search-input search-input-btn"
+            id="search-guests-value"
+            aria-labelledby="search-guests-label search-guests-value"
+            className={`search-input search-input-btn${guestsSummary ? "" : " search-input-btn--empty"}`}
             onClick={() => { setGuestsOpen(!guestsOpen); setDatesOpen(false); }}
             aria-expanded={guestsOpen}
             aria-haspopup="dialog"

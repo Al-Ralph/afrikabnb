@@ -1,11 +1,11 @@
-# AfrikaBnB
+# Afenyo
 
 Plateforme de réservation de logements en Afrique, sur le modèle d’Airbnb. Projet étudiant / portfolio réalisé à Lomé (Togo).
 
 - **Frontend** : React 19 (Vite), à la racine du dépôt.
 - **Backend** : API REST Node.js / Express + Prisma + PostgreSQL (hébergé sur Supabase), dans `backend/` (documentation détaillée des endpoints : [`backend/README.md`](backend/README.md)).
 
-![Accueil d’AfrikaBnB : photo aérienne de Lomé et barre de recherche](docs/screenshots/accueil.webp)
+![Accueil d’Afenyo : photo aérienne de Lomé et barre de recherche](docs/screenshots/accueil.webp)
 
 ---
 

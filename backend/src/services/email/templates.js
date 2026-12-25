@@ -52,23 +52,23 @@ function layout({ subject, name, paragraphs, action, footer }) {
   const textParts = [greeting(name), "", ...paragraphs.flatMap((p) => [p, ""])];
   if (action) textParts.push(`${action.label} : ${action.url}`, "");
   if (footer) textParts.push(footer, "");
-  textParts.push("— L'équipe AfrikaBnB");
+  textParts.push("— L'équipe Afenyo");
 
   const html = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><title>${escapeHtml(subject)}</title></head>
-<body style="margin:0;padding:24px;background:#f4f7f5;font-family:Arial,Helvetica,sans-serif;color:#1d2b25;">
+<body style="margin:0;padding:24px;background:#f7f0e7;font-family:Arial,Helvetica,sans-serif;color:#24130c;">
 <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:12px;padding:28px;">
-<p style="margin:0 0 16px;font-size:20px;font-weight:bold;color:#0b5d46;">AfrikaBnB</p>
+<p style="margin:0 0 16px;font-size:20px;font-weight:bold;color:#2f1a12;">Afenyo</p>
 <p>${escapeHtml(greeting(name))}</p>
 ${paragraphs.map((p) => `<p style="line-height:1.5;">${escapeHtml(p)}</p>`).join("\n")}
 ${
   action
-    ? `<p style="margin:24px 0;"><a href="${escapeHtml(action.url)}" style="background:#0b5d46;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block;">${escapeHtml(action.label)}</a></p>
-<p style="font-size:12px;color:#5b6b64;word-break:break-all;">${escapeHtml(action.url)}</p>`
+    ? `<p style="margin:24px 0;"><a href="${escapeHtml(action.url)}" style="background:#4a2616;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block;">${escapeHtml(action.label)}</a></p>
+<p style="font-size:12px;color:#65503f;word-break:break-all;">${escapeHtml(action.url)}</p>`
     : ""
 }
-${footer ? `<p style="font-size:12px;color:#5b6b64;">${escapeHtml(footer)}</p>` : ""}
-<p>— L'équipe AfrikaBnB</p>
+${footer ? `<p style="font-size:12px;color:#65503f;">${escapeHtml(footer)}</p>` : ""}
+<p>— L'équipe Afenyo</p>
 </div></body></html>`;
 
   return { subject: oneLine(subject), text: textParts.join("\n"), html };
@@ -95,7 +95,7 @@ function contactParagraphs(contact, guestAccount) {
   if (!contact) return [];
   const lines = [
     guestAccount === false
-      ? "Coordonnées saisies par le voyageur (réservation sans compte AfrikaBnB, non vérifiées) :"
+      ? "Coordonnées saisies par le voyageur (réservation sans compte Afenyo, non vérifiées) :"
       : "Coordonnées saisies par le voyageur :",
     `Nom : ${oneLine(contact.name)}`,
     `E-mail : ${oneLine(contact.email)}`,
@@ -109,7 +109,7 @@ function contactParagraphs(contact, guestAccount) {
 
 export function passwordResetEmail({ name, resetUrl }) {
   return layout({
-    subject: "Réinitialisation de votre mot de passe AfrikaBnB",
+    subject: "Réinitialisation de votre mot de passe Afenyo",
     name,
     paragraphs: [
       "Nous avons reçu une demande de réinitialisation du mot de passe de votre compte.",
@@ -225,7 +225,7 @@ export function bookingCancelledEmail({ name, recipient, cancelledBy, booking, u
       ...(refundDue
         ? [
             recipient === "host"
-              ? "Le paiement du voyageur lui sera remboursé par AfrikaBnB."
+              ? "Le paiement du voyageur lui sera remboursé par Afenyo."
               : "Votre paiement sera remboursé : remboursement en cours de traitement (délai selon votre opérateur Mobile Money).",
           ]
         : []),
@@ -286,14 +286,14 @@ export function adminPaymentAlertEmail({ reason, booking, transactionId, amount,
     mismatch: "Paiement accepté avec un montant ou une devise inattendus",
   };
   return layout({
-    subject: `[AfrikaBnB] ${titles[reason] || "Alerte paiement"} : ${booking.listingTitle}`,
+    subject: `[Afenyo] ${titles[reason] || "Alerte paiement"} : ${booking.listingTitle}`,
     name: null,
     paragraphs: [
       `${titles[reason] || "Alerte paiement"} pour ${stayLine(booking)}`,
       ...(transactionId ? [`Transaction : ${oneLine(transactionId)}.`] : []),
       ...(amount != null ? [`Montant : ${formatAmount(amount, "XOF")}.`] : []),
       ...(details ? [`Détails : ${oneLine(details)}`] : []),
-      "Effectuer le remboursement depuis le back-office CinetPay (ou auprès du voyageur), puis le marquer « remboursé » dans l'administration AfrikaBnB.",
+      "Effectuer le remboursement depuis le back-office CinetPay (ou auprès du voyageur), puis le marquer « remboursé » dans l'administration Afenyo.",
     ],
     action: url ? { label: "Ouvrir l'administration", url } : undefined,
   });

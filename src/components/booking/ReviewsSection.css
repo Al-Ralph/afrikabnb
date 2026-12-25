@@ -16,7 +16,7 @@
 }
 
 .reviews-title .icon-star {
-  color: var(--color-accent-warm);
+  color: var(--color-primary);
 }
 
 .reviews-muted {
@@ -55,7 +55,6 @@
   width: 40px;
   height: 40px;
   flex-shrink: 0;
-  border-radius: 50%;
   object-fit: cover;
 }
 
@@ -81,7 +80,7 @@
 .reviews-stars {
   display: inline-flex;
   gap: 2px;
-  color: var(--color-accent-warm);
+  color: var(--color-primary);
 }
 
 .reviews-stars-empty {

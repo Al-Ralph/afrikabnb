@@ -63,7 +63,7 @@ beforeEach(() => {
 describe("SearchBar", () => {
   test("shows translated placeholders by default", () => {
     renderBar();
-    expect(screen.getByPlaceholderText("Où allez-vous ?")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("une ville, un pays")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Rechercher/i })).toBeInTheDocument();
   });
 
@@ -122,6 +122,19 @@ describe("SearchBar", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     fireEvent.mouseDown(document.body);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  test("Escape closes the open panel and gives focus back to its field", () => {
+    renderBar();
+    const [dates, guests] = screen.getAllByRole("button", { expanded: false });
+    fireEvent.click(dates);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByTestId("date-picker")).not.toBeInTheDocument();
+    expect(dates).toHaveFocus();
+    fireEvent.click(guests);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(guests).toHaveFocus();
   });
 
   test("submitting the form closes the panels without reloading", () => {
