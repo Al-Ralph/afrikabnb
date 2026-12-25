@@ -5,18 +5,17 @@ interface prend ses valeurs dans les jetons de `src/index.css`, jamais en dur.
 
 ## 1. Idée
 
-**« Woezon », bienvenue en éwé, dans les couleurs des services en ligne togolais.** Un panneau vert
-(titre et recherche) face à une photo de Lomé, puis un bandeau pâle où le mot défile entre des étoiles.
+**« Woezon », bienvenue en éwé.** Un panneau cacao (titre et recherche) face à une photo de Lomé,
+puis un bandeau sable où le mot défile entre des étoiles.
 
-- Couleurs relevées en décembre 2026 sur les sites en service au Togo : fond blanc, **une seule
-  couleur dominante**, un jaune ambré par touches. Le vert vient de service-public.gouv.tg
-  (`#026a59`) et de voyage.gouv.tg (`#006a4f`), l'ambre de anid.gouv.tg (`#fcba21`), le bleu nuit
-  des sites de l'ANID, d'Ecobank et de Semoa. Éviter le duo jaune vif et bleu roi (Yas) et le vert
-  vif `#179138` (Gozem) : ce sont leurs marques.
+- Palette **cacao et mangue**, choisie par le client parmi trois (décembre 2026), après rejet des
+  aplats aux couleurs du drapeau puis du vert. Clin d'œil au cacao de la région des Plateaux.
+- Recette relevée sur les services en ligne togolais : fond clair, **une seule couleur dominante**, un
+  accent par touches. Éviter le jaune et bleu de Yas, le vert de Gozem et tout rose ou corail (Airbnb).
 - Le nom **Afenyo** vient de l'éwé *aƒe* (maison) et *nyo* (être bon) : « la bonne maison » (à faire
   relire par un locuteur). Les identifiants techniques gardent l'ancien nom `afrikabnb` (cookie,
   clés de stockage, base, URL Render).
-- Le logo est `afenyo` en bas de casse, précédé d'un « a » blanc étoilé à fût ambre, sur carré vert.
+- Le logo est `afenyo` en bas de casse, précédé d'un « a » blanc étoilé à fût mangue, sur carré cacao.
   Le nom revient ton sur ton, en grand, au pied de page.
 - **L'ergonomie d'Airbnb, jamais son apparence.** On garde les parcours connus (chercher par
   lieu, dates, voyageurs ; filtrer ; réserver à côté des photos). On change toutes les formes :
@@ -38,34 +37,35 @@ interface prend ses valeurs dans les jetons de `src/index.css`, jamais en dur.
 
 | Jeton | Clair | Sombre | Usage |
 | --- | --- | --- | --- |
-| `--color-brand` | `#00695a` | `#0b5149` | aplat de marque : panneau d'accueil, pied de page, logo |
-| `--color-amber` | `#fcba21` | idem | bouton Rechercher, étoiles, logo (texte encre dessus) |
-| `--color-ink` | `#0b2233` | idem | texte sur ambre |
-| `--color-bg` | `#f6f9f9` | `#0c1924` | fond de page |
-| `--color-surface` | `#ffffff` | `#132634` | panneaux, cartes, champs |
-| `--color-surface-2` | `#edf3f3` | `#1b3343` | survols, zones tonales |
-| `--color-surface-3` | `#dde8e8` | `#264355` | étoiles vides, images absentes |
-| `--color-text` | `#0b2233` | `#eef5f6` | texte courant (≥ 9:1) |
-| `--color-text-muted` | `#455a68` | `#afc2cb` | texte secondaire (≥ 5:1) |
-| `--color-text-subtle` | `#566a77` | `#9bb0ba` | placeholders, indices (≥ 4,5:1) |
-| `--color-border` | `#d5e0e1` | `#274252` | séparateurs discrets |
-| `--color-border-strong` | `#6f848e` | `#7992a0` | contours de champs (≥ 3:1) |
-| `--color-primary` | `#00695a` | `#4cc9b0` | action principale, liens, focus |
-| `--color-on-primary` | `#ffffff` | `#06231f` | texte sur primaire (6,6:1 / 8,1:1) |
-| `--color-primary-soft` | `#e0f0ec` | `#143f42` | sélection, pastilles, états vides |
+| `--color-brand` | `#2f1a12` | `#3a2117` | aplat de marque : panneau d'accueil, pied de page, logo |
+| `--color-amber` | `#ff9f1c` | idem | bouton Rechercher, étoiles, logo (texte encre dessus) |
+| `--color-ink` | `#24130c` | idem | texte sur mangue |
+| `--color-bg` | `#fdfaf6` | `#17100c` | fond de page |
+| `--color-surface` | `#ffffff` | `#231812` | panneaux, cartes, champs |
+| `--color-surface-2` | `#f7f0e7` | `#30221a` | survols, zones tonales |
+| `--color-surface-3` | `#ecdfd0` | `#412f25` | étoiles vides, images absentes |
+| `--color-text` | `#24130c` | `#f8f1ea` | texte courant (≥ 9:1) |
+| `--color-text-muted` | `#65503f` | `#cdb9aa` | texte secondaire (≥ 5:1) |
+| `--color-text-subtle` | `#735d4c` | `#b8a394` | placeholders, indices (≥ 4,5:1) |
+| `--color-border` | `#e9ddd0` | `#3e2d23` | séparateurs discrets |
+| `--color-border-strong` | `#8f7465` | `#9c8172` | contours de champs (≥ 3:1) |
+| `--color-primary` | `#4a2616` | `#ffb454` | action principale, liens, focus |
+| `--color-on-primary` | `#ffffff` | `#24130c` | texte sur primaire (6,6:1 / 8,1:1) |
+| `--color-primary-soft` | `#fbeedd` | `#4a2f1a` | sélection, pastilles, états vides |
 | `--color-success-*`, `--color-warning-*`, `--color-danger*` | | | statuts, alertes |
 
 Règles :
-- **Une couleur domine : le vert.** Un seul grand aplat par écran ; ailleurs, sa version pâle
+- **Une couleur domine : le cacao.** Un seul grand aplat par écran ; ailleurs, le sable
   (`--color-primary-soft`).
-- **L'ambre se compte sur les doigts** : une action par écran au plus, jamais en texte sur fond clair.
-- Pas de rouge hors erreurs, pas de cartes de couleurs différentes côte à côte.
+- **La mangue se compte sur les doigts** : une action par écran au plus, jamais en texte sur fond clair.
+  En thème sombre, elle porte les actions.
+- Pas de vert (hors statut de succès), pas de rouge hors erreurs, pas de cartes de couleurs différentes.
 - Le texte courant est dans l'encre pleine ; le gris (`muted`) est réservé au secondaire.
 - Les surfaces se séparent par un **pas de ton**, pas par une bordure + ombre.
-- Le vert de marque s'assombrit en thème sombre ; l'ambre ne change pas.
+- Le cacao de marque s'éclaircit un peu en thème sombre ; la mangue ne change pas.
 - Contrastes vérifiés AA (texte ≥ 4,5:1, composants ≥ 3:1) dans les deux thèmes.
 
-> Note marque : `theme-color`, manifeste PWA et icônes reprennent le vert `#00695a` et l'ambre `#fcba21`.
+> Note marque : `theme-color`, manifeste PWA et icônes reprennent le cacao `#2f1a12` et la mangue `#ff9f1c`.
 
 ## 3. Thème sombre
 
@@ -116,7 +116,7 @@ Règles :
 
 ## 7. Composants
 
-- **Boutons** : `.btn` + `.btn--primary` (vert plein), `.btn--secondary` (contour fort),
+- **Boutons** : `.btn` + `.btn--primary` (aplat plein), `.btn--secondary` (contour fort),
   `.btn--ghost`. Hauteur ≥ 44 px. Les classes historiques (`host-btn`, `account-btn`…)
   suivent la même grammaire.
 - **Champs** : contour `--color-border-strong`, rayon 4 px, focus = contour primaire
@@ -129,11 +129,11 @@ Règles :
 - **Catégories** : liste de mots collante à gauche ; bande défilante sous 900 px.
 - **Fenêtres** : en-tête tonal, titre à gauche, croix à droite. Aucun contrôle rond (boutons +/−,
   jours du calendrier, avatars, curseurs) ; seuls les boutons radio et indicateurs natifs le restent.
-- **Fiche logement** : bandeau vert pâle pleine largeur, photos en bandes qui le chevauchent.
+- **Fiche logement** : bandeau sable pleine largeur, photos en bandes qui le chevauchent.
 - **Squelettes** (`Skeleton.jsx`) : `ListingGridSkeleton`, `ListSkeleton`,
   `PropertySkeleton`, `ProfileSkeleton`. Un seul `role="status"` avec texte masqué
   (`.sr-only`), formes `aria-hidden`.
-- **États vides** (`EmptyState.jsx`) : carré vert pâle + pictogramme au trait, titre,
+- **États vides** (`EmptyState.jsx`) : carré sable + pictogramme au trait, titre,
   texte, action. Variante `compact`, ton `danger` pour les erreurs.
 - **Icônes** (`Icons.jsx`, `CategoryIcons.jsx`) : SVG au trait 1,75, viewBox 24, bouts
   ronds. Aucune icône en caractère Unicode ou emoji.
@@ -159,7 +159,7 @@ Règles :
   `public/images/hero-lome-800.webp` (≈ 37 Ko), WebP générés avec ffmpeg depuis
   `images.unsplash.com/photo-1507975840173-2ea123318205`.
 - Chargement : `srcset`/`sizes`, `fetchpriority="high"`, préchargement dans `index.html`.
-  Repli : le panneau vert et la bande « Woezon » seuls si l'image ne charge pas.
+  Repli : le panneau cacao et la bande « Woezon » seuls si l'image ne charge pas.
 
 ## 10. Textes de l'interface (i18n)
 

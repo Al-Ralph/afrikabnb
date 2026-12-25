@@ -1,6 +1,6 @@
 /* ==========================================================================
    Afenyo — design tokens (voir DESIGN.md)
-   Direction « Woezon » : vert profond, bleu nuit et ambre, relevés sur les services en ligne togolais.
+   Direction « Woezon » : brun cacao, orange mangue et fond crème.
    Thème clair par défaut ; sombre via prefers-color-scheme ou data-theme
    (posé avant le rendu par le script inline de index.html).
    ========================================================================== */
@@ -9,33 +9,33 @@
   color-scheme: light;
 
   /* Surfaces */
-  --color-bg: #f6f9f9;
+  --color-bg: #fdfaf6;
   --color-surface: #ffffff;
-  --color-surface-2: #edf3f3;
-  --color-surface-3: #dde8e8;
-  --color-overlay: rgba(9, 15, 13, 0.56);
+  --color-surface-2: #f7f0e7;
+  --color-surface-3: #ecdfd0;
+  --color-overlay: rgba(23, 14, 9, 0.56);
 
   /* Texte */
-  --color-text: #0b2233;
-  --color-text-muted: #455a68;
-  --color-text-subtle: #566a77;
-  --color-text-inverse: #f6f9f9;
+  --color-text: #24130c;
+  --color-text-muted: #65503f;
+  --color-text-subtle: #735d4c;
+  --color-text-inverse: #fdfaf6;
 
   /* Traits */
-  --color-border: #d5e0e1;
-  --color-border-strong: #6f848e;
+  --color-border: #e9ddd0;
+  --color-border-strong: #8f7465;
 
   /* Marque */
-  --color-primary: #00695a;
-  --color-primary-hover: #005247;
-  --color-primary-soft: #e0f0ec;
+  --color-primary: #4a2616;
+  --color-primary-hover: #2f1a12;
+  --color-primary-soft: #fbeedd;
   --color-on-primary: #ffffff;
-  /* Marque : un vert profond qui domine, un ambre par touches (voir DESIGN.md). */
-  --color-brand: #00695a;
-  --color-amber: #fcba21;
-  --color-ink: #0b2233;
+  /* Marque : un brun cacao qui domine, un orange mangue par touches (voir DESIGN.md). */
+  --color-brand: #2f1a12;
+  --color-amber: #ff9f1c;
+  --color-ink: #24130c;
   --star: polygon(50.0% 0.0%, 61.2% 34.5%, 97.6% 34.5%, 68.2% 55.9%, 79.4% 90.5%, 50.0% 69.1%, 20.6% 90.5%, 31.8% 55.9%, 2.4% 34.5%, 38.8% 34.5%);
-  --color-focus: #00695a;
+  --color-focus: #4a2616;
 
   /* États */
   --color-success-bg: #e3f1e8;
@@ -51,8 +51,8 @@
   --color-accent-hover: var(--color-primary-hover);
 
   /* Squelettes */
-  --skeleton-base: #e3ecec;
-  --skeleton-shine: #f0f5f5;
+  --skeleton-base: #f0e6da;
+  --skeleton-shine: #f9f3eb;
 
   /* Typographie — polices Google uniquement après consentement ;
      sinon pile système (Segoe UI Variable / SF Pro / Helvetica). */
@@ -98,9 +98,9 @@
   --radius-pill: 6px;
 
   /* Ombres : uniquement pour ce qui flotte (menus, dialogues, barre collante) */
-  --shadow-sm: 0 1px 2px rgba(18, 26, 23, 0.06), 0 1px 1px rgba(18, 26, 23, 0.04);
-  --shadow-md: 0 12px 32px -12px rgba(18, 26, 23, 0.22), 0 2px 6px rgba(18, 26, 23, 0.06);
-  --shadow-lg: 0 28px 72px -20px rgba(18, 26, 23, 0.35), 0 4px 12px rgba(18, 26, 23, 0.08);
+  --shadow-sm: 0 1px 2px rgba(36, 19, 12, 0.06), 0 1px 1px rgba(36, 19, 12, 0.04);
+  --shadow-md: 0 12px 32px -12px rgba(36, 19, 12, 0.22), 0 2px 6px rgba(36, 19, 12, 0.06);
+  --shadow-lg: 0 28px 72px -20px rgba(36, 19, 12, 0.35), 0 4px 12px rgba(36, 19, 12, 0.08);
 
   /* Mouvement */
   --dur-fast: 120ms;
@@ -117,23 +117,23 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #0c1924;
-    --color-surface: #132634;
-    --color-surface-2: #1b3343;
-    --color-surface-3: #264355;
+    --color-bg: #17100c;
+    --color-surface: #231812;
+    --color-surface-2: #30221a;
+    --color-surface-3: #412f25;
     --color-overlay: rgba(0, 0, 0, 0.66);
-    --color-text: #eef5f6;
-    --color-text-muted: #afc2cb;
-    --color-text-subtle: #9bb0ba;
-    --color-text-inverse: #0c1924;
-    --color-border: #274252;
-    --color-border-strong: #7992a0;
-    --color-primary: #4cc9b0;
-    --color-primary-hover: #74d9c5;
-    --color-primary-soft: #143f42;
-    --color-on-primary: #06231f;
-    --color-brand: #0b5149;
-    --color-focus: #4cc9b0;
+    --color-text: #f8f1ea;
+    --color-text-muted: #cdb9aa;
+    --color-text-subtle: #b8a394;
+    --color-text-inverse: #17100c;
+    --color-border: #3e2d23;
+    --color-border-strong: #9c8172;
+    --color-primary: #ffb454;
+    --color-primary-hover: #ffc67c;
+    --color-primary-soft: #4a2f1a;
+    --color-on-primary: #24130c;
+    --color-brand: #3a2117;
+    --color-focus: #ffb454;
     --color-success-bg: #133022;
     --color-success-text: #8fd9ae;
     --color-warning-bg: #33280f;
@@ -141,8 +141,8 @@
     --color-danger: #f28b7f;
     --color-danger-bg: #3a1714;
     --color-danger-text: #f5a39a;
-    --skeleton-base: #1b3343;
-    --skeleton-shine: #264355;
+    --skeleton-base: #30221a;
+    --skeleton-shine: #412f25;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -151,23 +151,23 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #0c1924;
-  --color-surface: #132634;
-  --color-surface-2: #1b3343;
-  --color-surface-3: #264355;
+  --color-bg: #17100c;
+  --color-surface: #231812;
+  --color-surface-2: #30221a;
+  --color-surface-3: #412f25;
   --color-overlay: rgba(0, 0, 0, 0.66);
-  --color-text: #eef5f6;
-  --color-text-muted: #afc2cb;
-  --color-text-subtle: #9bb0ba;
-  --color-text-inverse: #0c1924;
-  --color-border: #274252;
-  --color-border-strong: #7992a0;
-  --color-primary: #4cc9b0;
-  --color-primary-hover: #74d9c5;
-  --color-primary-soft: #143f42;
-  --color-on-primary: #06231f;
-  --color-brand: #0b5149;
-  --color-focus: #4cc9b0;
+  --color-text: #f8f1ea;
+  --color-text-muted: #cdb9aa;
+  --color-text-subtle: #b8a394;
+  --color-text-inverse: #17100c;
+  --color-border: #3e2d23;
+  --color-border-strong: #9c8172;
+  --color-primary: #ffb454;
+  --color-primary-hover: #ffc67c;
+  --color-primary-soft: #4a2f1a;
+  --color-on-primary: #24130c;
+  --color-brand: #3a2117;
+  --color-focus: #ffb454;
   --color-success-bg: #133022;
   --color-success-text: #8fd9ae;
   --color-warning-bg: #33280f;
@@ -175,8 +175,8 @@
   --color-danger: #f28b7f;
   --color-danger-bg: #3a1714;
   --color-danger-text: #f5a39a;
-  --skeleton-base: #1b3343;
-  --skeleton-shine: #264355;
+  --skeleton-base: #30221a;
+  --skeleton-shine: #412f25;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.4);

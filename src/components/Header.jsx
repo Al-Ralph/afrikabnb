@@ -8,7 +8,7 @@ import ThemeToggle from "./ThemeToggle";
 import AuthModal from "./AuthModal";
 import "./Header.css";
 
-// « a » : panse blanche à l'étoile verte, fût ambre, sur carré vert (même tracé que public/icon.svg).
+// « a » : panse blanche à l'étoile cacao, fût mangue, sur carré cacao (même tracé que public/icon.svg).
 const LogoMark = () => (
   <svg viewBox="0 0 512 512" className="header-logo-icon">
     <path fill="var(--color-brand)" d="M0 0h512v512H0z" />

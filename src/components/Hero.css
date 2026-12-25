@@ -1,4 +1,4 @@
-/* Accueil : un seul aplat vert, face à la photo ; le bandeau reste pâle. */
+/* Accueil : un seul aplat cacao, face à la photo ; le bandeau reste pâle. */
 .hero {
   background: var(--color-primary-soft);
 }
@@ -35,6 +35,7 @@
 
 .hero__media {
   position: relative;
+  overflow: hidden;
   background: var(--color-brand);
 }
 
@@ -44,7 +45,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 45% 50%;
+  /* Cadrage sur la mer et la côte plutôt que sur les cultures. */
+  transform: scale(1.55);
+  transform-origin: 70% 0;
 }
 
 .hero__credit {

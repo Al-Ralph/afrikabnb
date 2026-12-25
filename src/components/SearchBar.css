@@ -1,4 +1,4 @@
-/* Recherche en forme de phrase, posée sur le panneau vert. */
+/* Recherche en forme de phrase, posée sur le panneau cacao. */
 .search-bar {
   width: 100%;
   max-width: 560px;
@@ -43,7 +43,7 @@
 
 .search-input::placeholder,
 .search-input-btn--empty {
-  color: #d3e6e2;
+  color: #e8d6c8;
   font-weight: 400;
   opacity: 1;
 }
@@ -65,7 +65,7 @@
 }
 
 .search-input:focus-visible::placeholder {
-  color: #455a68;
+  color: #65503f;
 }
 
 .search-btn {
@@ -86,7 +86,7 @@
 }
 
 .search-btn:hover {
-  background: #ffcd5c;
+  background: #ffb54d;
 }
 
 .search-btn:active {

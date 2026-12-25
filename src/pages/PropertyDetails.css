@@ -18,7 +18,7 @@
   flex-direction: column;
 }
 
-/* Bandeau vert pâle pleine largeur ; les photos mordent dessus. */
+/* Bandeau sable pleine largeur ; les photos mordent dessus. */
 .property-details-band {
   padding: var(--space-4) 0 112px;
   background: var(--color-primary-soft);

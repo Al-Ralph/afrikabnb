@@ -1,7 +1,7 @@
-/* Pied de page : aplat vert, le nom ton sur ton en grand. */
+/* Pied de page : aplat cacao, le nom ton sur ton en grand. */
 .footer {
   --footer-text: #fff;
-  --footer-muted: #dcebe4;
+  --footer-muted: #e8d6c8;
   flex-shrink: 0;
   margin-top: auto;
   padding: var(--space-8) var(--gutter) var(--space-5);
