@@ -42,7 +42,8 @@ beforeEach(() => {
 describe("PropertyCard", () => {
   test("renders location, title, rating and price per night", () => {
     renderCard();
-    expect(screen.getByText("Lomé, Togo")).toBeInTheDocument();
+    // Lieu en grand, suite dessous ; lu d’un seul tenant par les lecteurs d’écran.
+    expect(screen.getByRole("link")).toHaveTextContent("Lomé, Togo");
     expect(screen.getByText("Villa bord de mer")).toBeInTheDocument();
     // Note formatée selon la langue de l'interface (français par défaut).
     expect(screen.getByText("4,8")).toBeInTheDocument();

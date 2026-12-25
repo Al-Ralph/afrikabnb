@@ -16,9 +16,8 @@ export const designTranslations = {
       hero: {
         place: "Lomé, Togo, vue du ciel",
         photoBy: "Photo {name} / Unsplash",
-        title: "Séjours chez l’habitant, de Lomé à Zanzibar",
+        title: "Séjours chez l’habitant, de Lomé à Zanzibar",
         lead: "« Woezon » veut dire bienvenue, en éwé. Des hôtes vous ouvrent leur maison.",
-        fact: "Prix en francs CFA, affichés dans votre devise",
       },
       home: {
         listingsTitle: "Séjours à découvrir",
@@ -64,9 +63,8 @@ export const designTranslations = {
       hero: {
         place: "Lomé, Togo, from the sky",
         photoBy: "Photo {name} / Unsplash",
-        title: "Stay with locals, from Lomé to Zanzibar",
+        title: "Stay with locals, from Lomé to Zanzibar",
         lead: "“Woezon” means welcome, in Ewe. Local hosts open their homes to you.",
-        fact: "Prices in CFA francs, shown in your currency",
       },
       home: {
         listingsTitle: "Stays to discover",
@@ -112,9 +110,8 @@ export const designTranslations = {
       hero: {
         place: "Lomé, Togo, desde el cielo",
         photoBy: "Foto {name} / Unsplash",
-        title: "Alójate con locales, de Lomé a Zanzíbar",
+        title: "Alójate con locales, de Lomé a Zanzíbar",
         lead: "«Woezon» significa bienvenido, en ewe. Anfitriones locales te abren su casa.",
-        fact: "Precios en francos CFA, mostrados en tu moneda",
       },
       home: {
         listingsTitle: "Estancias por descubrir",
@@ -160,9 +157,8 @@ export const designTranslations = {
       hero: {
         place: "Lomé, Togo, von oben",
         photoBy: "Foto {name} / Unsplash",
-        title: "Bei Gastgebern wohnen, von Lomé bis Sansibar",
+        title: "Bei Gastgebern wohnen, von Lomé bis Sansibar",
         lead: "„Woezon“ heißt Willkommen, auf Ewe. Gastgeber vor Ort öffnen Ihnen ihr Zuhause.",
-        fact: "Preise in CFA-Franc, in Ihrer Währung angezeigt",
       },
       home: {
         listingsTitle: "Unterkünfte entdecken",
@@ -208,9 +204,8 @@ export const designTranslations = {
       hero: {
         place: "Lomé, Togo, vista do céu",
         photoBy: "Foto {name} / Unsplash",
-        title: "Fique com locais, de Lomé a Zanzibar",
+        title: "Fique com locais, de Lomé a Zanzibar",
         lead: "«Woezon» significa bem-vindo, em ewe. Anfitriões locais abrem-lhe a sua casa.",
-        fact: "Preços em francos CFA, mostrados na sua moeda",
       },
       home: {
         listingsTitle: "Estadias para descobrir",

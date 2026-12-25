@@ -34,21 +34,12 @@ const UserIcon = () => (
 );
 
 const Header = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const triggerRef = useRef(null);
   const { t } = useLanguage();
   const { user, logout, authOpen, authMode, openAuth, closeAuth } = useAuth();
   const { pathname } = useLocation();
-  const overHero = pathname === "/";
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > (overHero ? 48 : 10));
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [overHero]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -135,7 +126,7 @@ const Header = () => {
 
   return (
     <>
-      <header className={`header ${overHero ? "header--over-hero" : ""} ${scrolled ? "header--scrolled" : ""}`}>
+      <header className="header">
         <div className="header-inner">
           <Link to="/" className="header-logo" aria-label="AfrikaBnB — accueil">
             <span className="header-logo-icon-wrap" aria-hidden="true">
@@ -144,7 +135,8 @@ const Header = () => {
             <span className="header-logo-text">afrikabnb</span>
           </Link>
           <nav className="header-nav" aria-label="Navigation principale">
-            <Link to="/host" className="header-link">{t("header.becomeHost")}</Link>
+            <Link to="/carte" className="header-link">{t("header.map")}</Link>
+            <Link to="/host" className="header-link header-link--last">{t("header.becomeHost")}</Link>
             <ThemeToggle />
             <LanguageSelector />
             <CurrencySelector />
@@ -168,13 +160,13 @@ const Header = () => {
               </div>
             ) : (
               <>
-                <button type="button" className="header-btn header-btn-outline header-login-btn" onClick={() => openAuth("login")}>
+                <button type="button" className="header-btn header-login-btn" onClick={() => openAuth("login")}>
                   {t("header.login")}
                 </button>
-                <div className="header-user-group header-user-menu-wrap" ref={menuRef}>
+                <div className="header-user-menu-wrap" ref={menuRef}>
                   <button
                     type="button"
-                    className="header-icon-btn"
+                    className="header-btn header-menu-btn"
                     aria-label={t("header.menu")}
                     aria-expanded={menuOpen}
                     aria-controls="header-user-menu"
@@ -182,9 +174,7 @@ const Header = () => {
                     ref={triggerRef}
                   >
                     <MenuIcon />
-                  </button>
-                  <button type="button" className="header-icon-btn header-icon-btn-user" aria-label={t("header.profile")} onClick={() => openAuth("login")}>
-                    <UserIcon />
+                    <span>{t("header.menu")}</span>
                   </button>
                   {dropdown}
                 </div>

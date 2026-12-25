@@ -53,11 +53,11 @@
 .skeleton-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: var(--space-7) var(--space-5);
+  gap: var(--space-5);
 }
 
 .skeleton-card-media {
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1.08;
   border-radius: 0;
 }
 

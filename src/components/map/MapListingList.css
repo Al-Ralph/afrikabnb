@@ -84,16 +84,9 @@
 }
 
 .map-list-rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
   margin-left: var(--space-2);
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
-}
-
-.map-list-rating .icon-star {
-  color: var(--color-accent-warm);
 }
 
 @media (max-width: 400px) {

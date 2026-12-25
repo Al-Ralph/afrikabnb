@@ -2,12 +2,12 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
 import { useCurrency } from "../../context/CurrencyContext";
-import { StarIcon } from "../Icons";
+import { formatRating } from "../../utils/format";
 import "./MapListingList.css";
 
 // Liste compacte synchronisée avec la carte (survol/focus = mise en avant du marqueur).
 const MapListingList = ({ listings, selectedId, onSelect, defaultCurrency }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { formatAmount } = useCurrency();
   return (
     <ul className="map-list">
@@ -34,8 +34,7 @@ const MapListingList = ({ listings, selectedId, onSelect, defaultCurrency }) => 
                   <strong>{formatAmount(listing.price, currency)}</strong> / {t("common.night")}
                   {listing.rating != null && (
                     <span className="map-list-rating">
-                      <StarIcon size={12} />
-                      {Number(listing.rating).toFixed(1)}
+                      {formatRating(listing.rating, language)}
                       {listing.reviewCount > 0 && ` (${listing.reviewCount})`}
                     </span>
                   )}

@@ -42,3 +42,7 @@ export function nightsBetween(checkIn, checkOut) {
   const utc = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
   return Math.max(0, Math.round((utc(b) - utc(a)) / 86400000));
 }
+
+// Note moyenne sur 5, dans le format de la langue : « 4,5/5 ».
+export const formatRating = (rating, language) =>
+  `${Number(rating).toLocaleString(language, { maximumFractionDigits: 1 })}/5`;

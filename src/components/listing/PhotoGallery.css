@@ -6,8 +6,7 @@
 
 .photo-gallery--empty,
 .photo-grid {
-  aspect-ratio: 2 / 1;
-  max-height: 560px;
+  height: clamp(340px, 40vw, 500px);
   overflow: hidden;
   background: var(--color-surface-2);
 }
@@ -19,38 +18,17 @@
   background: var(--color-surface-3);
 }
 
+/* Bandes verticales, comme des pagnes suspendus : la bande survolée s'ouvre. */
 .photo-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  display: flex;
   gap: var(--space-2);
   width: 100%;
-}
-
-.photo-grid[data-count="1"] {
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
-}
-
-.photo-grid[data-count="2"] {
-  grid-template-columns: 1fr 1fr;
-}
-
-.photo-grid[data-count="2"] .photo-grid-tile:nth-child(2) {
-  grid-row: 1 / 3;
-}
-
-.photo-grid[data-count="3"] {
-  grid-template-columns: 2fr 1fr;
-}
-
-.photo-grid[data-count="4"] .photo-grid-tile:nth-child(2) {
-  grid-row: 1 / 3;
 }
 
 .photo-grid-tile {
   position: relative;
   display: block;
+  flex: 1 1 0;
   min-width: 0;
   min-height: 0;
   padding: 0;
@@ -58,10 +36,19 @@
   background: var(--color-surface-3);
   overflow: hidden;
   cursor: zoom-in;
+  transition: flex-grow 500ms var(--ease-out);
 }
 
 .photo-grid-tile--main {
-  grid-row: 1 / 3;
+  flex-grow: 3;
+}
+
+.photo-grid:has(.photo-grid-tile:hover) .photo-grid-tile {
+  flex-grow: 1;
+}
+
+.photo-grid .photo-grid-tile:hover {
+  flex-grow: 3;
 }
 
 .photo-grid-tile img {
@@ -84,7 +71,6 @@
 }
 
 .photo-grid-tile:hover img {
-  filter: brightness(0.9);
   transform: scale(1.02);
 }
 
@@ -159,31 +145,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 52px;
   padding: 0;
   border: none;
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: var(--shadow-md);
-  opacity: 0.92;
+  background: var(--color-ink);
+  color: #fff;
   transform: translateY(-50%);
 }
 
-/* Cible tactile de 44 px autour de la pastille de 36 px. */
-.photo-carousel-nav::before {
-  content: "";
-  position: absolute;
-  inset: -4px;
-}
-
 .photo-carousel-nav--prev {
-  left: var(--space-3);
+  left: 0;
 }
 
 .photo-carousel-nav--next {
-  right: var(--space-3);
+  right: 0;
 }
 
 .photo-carousel-counter {
@@ -310,7 +286,6 @@
   height: 48px;
   padding: 0;
   border: 1px solid var(--color-border-strong);
-  border-radius: 50%;
   background: var(--color-surface);
   color: var(--color-text);
   transition: background-color var(--dur) var(--ease-std), border-color var(--dur) var(--ease-std);

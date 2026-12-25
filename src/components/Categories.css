@@ -1,22 +1,17 @@
+/* Sommaire des envies : colonne qui suit la lecture, puis bande défilante sous 900 px. */
 .categories {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-5));
+  align-self: start;
   display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
-  flex-shrink: 0;
+  flex-direction: column;
+  gap: var(--space-5);
 }
 
 .categories-scroll {
   display: flex;
-  align-items: stretch;
-  gap: var(--space-2);
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  scroll-snap-type: x proximity;
+  flex-direction: column;
+  margin-left: calc(-1 * var(--space-3));
 }
 
 .categories-scroll::-webkit-scrollbar {
@@ -26,13 +21,14 @@
 .category-item {
   flex-shrink: 0;
   min-height: 44px;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-3);
   border: none;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
+  background: none;
   color: var(--color-text);
-  font-size: var(--text-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
   font-weight: 600;
+  text-align: left;
   white-space: nowrap;
   scroll-snap-align: start;
   transition: color var(--dur) var(--ease-std), background-color var(--dur) var(--ease-std);
@@ -48,20 +44,20 @@
 
 .category-item--active,
 .category-item--active:hover {
-  background: var(--color-togo-green);
-  color: #fff;
+  background: var(--color-togo-yellow);
+  color: var(--color-ink);
 }
 
 .categories-filters-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   flex-shrink: 0;
   min-height: 44px;
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
+  border: 2px solid var(--color-text);
+  background: none;
   color: var(--color-text);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -94,12 +90,38 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .categories {
-    gap: var(--space-2);
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
   }
 
-  /* Pastille du compteur sur le coin du bouton rond. */
+  .categories-scroll {
+    flex: 1;
+    flex-direction: row;
+    gap: var(--space-2);
+    min-width: 0;
+    margin-left: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .category-item {
+    font-size: var(--text-base);
+  }
+
+  .category-item:not(.category-item--active) {
+    background: var(--color-surface-2);
+  }
+}
+
+@media (max-width: 600px) {
+  /* Pastille du compteur sur le coin du bouton. */
   .categories-filters-count {
     position: absolute;
     top: -6px;

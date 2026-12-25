@@ -3,7 +3,7 @@
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: var(--space-5) var(--gutter) var(--space-9);
+  padding: 0 var(--gutter) var(--space-9);
 }
 
 .property-details--not-found {
@@ -18,6 +18,19 @@
   flex-direction: column;
 }
 
+/* Bandeau vert pleine largeur ; les photos mordent dessus. */
+.property-details-band {
+  padding: var(--space-4) 0 112px;
+  background: var(--color-togo-green);
+  box-shadow: 0 0 0 100vmax var(--color-togo-green);
+  clip-path: inset(0 -100vmax);
+  color: #fff;
+}
+
+.property-details-band + .photo-gallery {
+  margin-top: -80px;
+}
+
 .property-details-back {
   display: inline-flex;
   align-items: center;
@@ -27,15 +40,15 @@
   margin-left: calc(-1 * var(--space-3));
   padding: 0 var(--space-3);
   border-radius: var(--radius-pill);
-  color: var(--color-text-muted);
+  color: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
   transition: color var(--dur) var(--ease-std), background-color var(--dur) var(--ease-std);
 }
 
 .property-details-back:hover {
-  color: var(--color-text);
-  background: var(--color-surface-2);
+  color: inherit;
+  background: rgba(0, 0, 0, 0.22);
   text-decoration: none;
 }
 
@@ -49,17 +62,17 @@
 
 /* --- En-tête --------------------------------------------------------------- */
 .property-details-header {
-  margin: var(--space-4) 0 var(--space-5);
+  margin: var(--space-3) 0 0;
 }
 
 .property-details-title {
-  max-width: 28ch;
+  max-width: 24ch;
   margin: 0 0 var(--space-3);
-  font-size: var(--text-2xl);
-  font-weight: 700;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 800;
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
-  color: var(--color-text);
+  color: var(--color-togo-yellow);
 }
 
 .property-details-meta {
@@ -76,11 +89,10 @@
   gap: 6px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--color-text);
 }
 
 .property-details-rating .icon-star {
-  color: var(--color-accent-warm);
+  color: var(--color-togo-yellow);
 }
 
 .property-details-rating-hint {
@@ -96,11 +108,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--color-text-muted);
 }
 
 .property-details-location .icon {
-  color: var(--color-primary);
   flex-shrink: 0;
 }
 
@@ -111,22 +121,14 @@
   gap: 6px;
   padding: 4px 12px 4px 10px;
   border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
-  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.22);
   font-size: var(--text-sm);
   font-weight: 600;
 }
 
-.property-details-mode .icon {
-  color: var(--color-text-muted);
-}
-
 .property-details-mode--instant {
-  background: var(--color-primary-soft);
-}
-
-.property-details-mode--instant .icon {
-  color: var(--color-primary);
+  background: var(--color-togo-yellow);
+  color: var(--color-ink);
 }
 
 /* --- Mise en page ------------------------------------------------------------ */
@@ -149,33 +151,31 @@
 
 .property-details-h2 {
   margin: 0 0 var(--space-4);
-  font-size: var(--text-lg);
-  font-weight: 600;
+  font-size: var(--text-xl);
+  font-weight: 800;
   color: var(--color-text);
 }
 
-/* Infos clés : tuiles tonales, icônes au trait de CategoryIcons */
+/* Infos clés : une seule bande, à lire d'un trait. */
 .property-details-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: var(--space-4);
   margin: 0;
-  padding: 0;
+  padding: var(--space-5);
+  background: var(--color-surface-2);
   list-style: none;
 }
 
 .property-details-facts li {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .property-details-facts li > svg {
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
   color: var(--color-primary);
@@ -191,8 +191,7 @@
   align-items: center;
   gap: var(--space-4);
   margin-top: var(--space-7);
-  padding: var(--space-5) 0;
-  box-shadow: inset 0 1px 0 var(--color-border), inset 0 -1px 0 var(--color-border);
+  padding: 0;
 }
 
 .property-details-host p {
@@ -213,7 +212,6 @@
   width: 56px;
   height: 56px;
   flex-shrink: 0;
-  border-radius: 50%;
   object-fit: cover;
 }
 
@@ -251,10 +249,6 @@
 @media (max-width: 600px) {
   .property-details-header {
     margin-bottom: var(--space-4);
-  }
-
-  .property-details-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .property-details-desc {

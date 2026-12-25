@@ -1,38 +1,66 @@
-/* Accueil « Woezon » aux couleurs du drapeau togolais, fixes dans les deux thèmes. */
+/* Accueil aux couleurs du drapeau togolais, fixes dans les deux thèmes. */
 .hero {
-  position: relative;
+  background: var(--color-togo-green);
 }
 
-.hero,
-.hero__search {
-  --hero-overlap: 44px;
+.hero__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: clamp(460px, calc(100svh - var(--header-h) - 190px), 640px);
 }
 
-.hero__stage {
-  --hero-ground: var(--color-togo-green);
-  --stripes: 88px;
-  --hero-ink: var(--color-ink);
-  --hero-paper: #fff;
-  --type: clamp(150px, 15vw, 230px);
-  --sq: clamp(240px, 19vw, 290px);
+/* Au-dessus du bandeau : le calendrier et les voyageurs s'ouvrent par-dessus. */
+.hero__panel {
   position: relative;
+  z-index: 5;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  min-height: 640px;
-  padding: calc(var(--header-h) + var(--space-4)) 0 calc(var(--stripes) + var(--space-6));
-  overflow: hidden;
-  color: var(--hero-paper);
-  background: var(--togo-stripes) bottom / 100% var(--stripes) no-repeat var(--hero-ground);
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-7) var(--space-6)
+    max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
+  background: var(--color-togo-yellow);
+  color: var(--color-ink);
 }
 
-/* Bande : le mot défile d'un bord à l'autre, la photo carrée est centrée dessous. */
-.hero__band {
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.2vw, 4rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero__media {
   position: relative;
+  background: var(--color-togo-green);
+}
+
+.hero__photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: calc(var(--sq) + var(--space-5));
-  display: flex;
-  align-items: center;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 50%;
+}
+
+.hero__credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-togo-green);
+  color: #fff;
+  font-size: var(--text-xs);
+}
+
+/* --- Bandeau « Woezon » ----------------------------------------------------- */
+.hero__band {
+  overflow: hidden;
+  padding: var(--space-4) 0 var(--space-3);
 }
 
 .hero__track {
@@ -50,9 +78,9 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--font-display);
-  font-size: var(--type);
+  font-size: clamp(72px, 8.5vw, 132px);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.045em;
   white-space: nowrap;
   color: var(--color-togo-yellow);
@@ -64,7 +92,7 @@
   place-items: center;
   width: 0.52em;
   height: 0.52em;
-  margin: 0 0.2em;
+  margin: 0 0.24em;
   background: var(--color-togo-red);
 }
 
@@ -72,36 +100,8 @@
   content: "";
   width: 68%;
   height: 68%;
-  background: var(--hero-paper);
+  background: #fff;
   clip-path: var(--togo-star);
-}
-
-/* Fenêtre : couvre la bande, découpée au carré central ; la copie claire y suit la même course. */
-.hero__window {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  clip-path: inset(calc(50% - var(--sq) / 2) calc(50% - var(--sq) / 2));
-}
-
-.hero__photo {
-  position: absolute;
-  top: calc(50% - var(--sq) / 2);
-  left: calc(50% - var(--sq) / 2);
-  width: var(--sq);
-  height: var(--sq);
-  object-fit: cover;
-  object-position: 45% 50%;
-  filter: brightness(0.78);
-}
-
-.hero__track--light {
-  position: relative;
-}
-
-.hero__track--light .hero__word {
-  color: var(--hero-paper);
 }
 
 @keyframes hero-marquee {
@@ -110,157 +110,42 @@
   }
 }
 
-.hero__content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: var(--space-5);
-  padding: 0 var(--gutter);
-  text-align: center;
-}
-
-.hero__content > * {
-  animation: hero-rise 700ms var(--ease-out) both;
-}
-
-.hero__content > :nth-child(2) {
-  animation-delay: 80ms;
-}
-
-.hero__content > :nth-child(n + 3) {
-  animation-delay: 160ms;
-}
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-
-.hero__title {
-  max-width: 24ch;
-  margin: 0 0 var(--space-4);
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: var(--tracking-display);
-  text-wrap: balance;
-  color: var(--hero-paper);
-}
-
 .hero__lead {
-  max-width: 40ch;
-  margin: 0;
-  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
-  line-height: 1.45;
-  text-wrap: balance;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--space-5);
+  color: #fff;
+  font-size: var(--text-md);
 }
 
-.hero__fact {
-  margin: var(--space-4) 0 var(--space-6);
-  font-size: 1.0625rem;
-  font-variant-numeric: tabular-nums;
+.hero :focus-visible {
+  outline-color: var(--color-ink);
 }
 
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-}
-
-.hero__cta {
-  min-height: 48px;
-  padding: 0 var(--space-6);
-  font-size: var(--text-base);
-}
-
-.hero .hero__cta--main {
-  background: var(--color-togo-yellow);
-  color: var(--hero-ink);
-}
-
-.hero .hero__cta--main:hover {
-  background: var(--hero-paper);
-}
-
-.hero__cta--ghost {
-  border-color: var(--hero-paper);
-  color: var(--hero-paper);
-  background: transparent;
-}
-
-.hero__cta--ghost:hover {
-  background: var(--hero-paper);
-  color: var(--hero-ink);
-}
-
-.hero :focus-visible,
-.hero__credit a:focus-visible {
-  outline-color: var(--hero-paper);
-}
-
-.hero__credit {
-  margin: var(--space-5) 0 0;
-  font-size: var(--text-xs);
-}
-
-.hero__credit a {
-  color: inherit;
-  text-decoration: underline;
-}
-
-/* Recherche ancrée à cheval sur le bas de la scène. */
-.hero__search {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  max-width: calc(980px + 2 * var(--gutter));
-  margin: calc(-1 * var(--hero-overlap) - 28px) auto 0;
-  padding: 0 var(--gutter);
-}
-
-@media (max-width: 768px) {
-  .hero,
-  .hero__search {
-    --hero-overlap: 24px;
-  }
-
-  .hero__stage {
-    --type: 34vw;
-    --sq: 50vw;
-    --stripes: 56px;
+@media (max-width: 900px) {
+  .hero__split {
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
-    padding-top: calc(var(--header-h) + var(--space-7));
-    padding-bottom: calc(var(--stripes) + var(--space-6));
   }
 
-  .hero__content {
-    margin-top: var(--space-6);
+  .hero__panel {
+    gap: var(--space-5);
+    padding: var(--space-6) var(--gutter);
   }
 
-  .hero__cta {
-    flex: 1 1 auto;
+  .hero__title {
+    font-size: clamp(1.75rem, 9.4vw, 3.5rem);
   }
 
-  .hero__search {
-    margin-top: calc(-1 * var(--hero-overlap));
+  .hero__media {
+    aspect-ratio: 16 / 9;
   }
 }
 
-/* Mouvement réduit : un seul « Woezon », immobile et centré sur la photo. */
+/* Mouvement réduit : la ligne reste immobile, calée à gauche. */
 @media (prefers-reduced-motion: reduce) {
   .hero__track {
-    width: 100%;
-    justify-content: center;
+    padding-left: var(--gutter);
     animation: none;
-  }
-
-  .hero__line + .hero__line,
-  .hero__word + .hero__word,
-  .hero__star {
-    display: none;
   }
 }

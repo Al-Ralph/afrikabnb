@@ -1,28 +1,10 @@
+/* En-tête : aplat vert dans les deux thèmes, sur toutes les pages. */
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--color-surface);
-  color: var(--color-text);
-  border-bottom: 1px solid var(--color-border);
-  transition: background-color var(--dur-slow) var(--ease-std), border-color var(--dur-slow) var(--ease-std),
-    color var(--dur-slow) var(--ease-std);
-}
-
-/* Accueil : posé sur l'aplat vert, transparent tant qu'on n'a pas défilé. */
-.header--over-hero {
-  position: fixed;
-  left: 0;
-  right: 0;
-  background: transparent;
-  border-bottom-color: transparent;
-  color: #f5f7f3;
-}
-
-.header--over-hero.header--scrolled {
-  background: var(--color-surface);
-  border-bottom-color: var(--color-border);
-  color: var(--color-text);
+  background: var(--color-togo-green);
+  color: #fff;
 }
 
 .header-inner {
@@ -80,7 +62,17 @@
 .header-nav {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  flex: 1;
+  gap: var(--space-1);
+}
+
+/* Liens à gauche, près du logo ; réglages et compte à droite. */
+.header-link:first-child {
+  margin-left: var(--space-5);
+}
+
+.header-link--last {
+  margin-right: auto;
 }
 
 .header-link {
@@ -90,16 +82,24 @@
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
   color: inherit;
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   transition: background-color var(--dur) var(--ease-std);
 }
 
-.header-link:hover {
+.header-link:hover,
+.header-icon-btn:hover,
+.header-menu-btn:hover,
+.header-user-trigger:hover {
+  color: #fff;
   text-decoration: none;
-  background: var(--color-surface-2);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.header .header-inner :focus-visible {
+  outline-color: var(--color-togo-yellow);
 }
 
 .header-btn {
@@ -116,13 +116,18 @@
   transition: background-color var(--dur) var(--ease-std), border-color var(--dur) var(--ease-std);
 }
 
-.header-btn-outline {
-  border-color: var(--color-border-strong);
+.header-login-btn {
+  margin-left: var(--space-2);
+  background: var(--color-togo-yellow);
+  color: var(--color-ink);
 }
 
-.header-btn-outline:hover {
-  background: var(--color-surface-2);
-  border-color: var(--color-text);
+.header-login-btn:hover {
+  background: #fff;
+}
+
+.header-menu-btn {
+  gap: var(--space-2);
 }
 
 .header-icon-btn {
@@ -133,31 +138,10 @@
   height: 40px;
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background: none;
   color: inherit;
   transition: background-color var(--dur) var(--ease-std);
-}
-
-.header-icon-btn:hover {
-  background: var(--color-surface-2);
-}
-
-.header-icon-btn-user {
-  width: 34px;
-  height: 34px;
-  background: var(--color-surface-2);
-  color: var(--color-text-muted);
-}
-
-/* Bouton compte (menu + avatar) */
-.header-user-group {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px 3px 2px 4px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
 }
 
 .header-user-menu-wrap {
@@ -170,7 +154,7 @@
   gap: var(--space-2);
   min-height: 44px;
   padding: 4px 14px 4px 4px;
-  border: 1px solid var(--color-border-strong);
+  border: none;
   border-radius: var(--radius-pill);
   background: transparent;
   color: inherit;
@@ -179,21 +163,15 @@
   transition: background-color var(--dur) var(--ease-std), border-color var(--dur) var(--ease-std);
 }
 
-.header-user-trigger:hover {
-  background: var(--color-surface-2);
-  border-color: var(--color-text);
-}
-
 .header-user-avatar {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  background: var(--color-togo-yellow);
+  color: var(--color-ink);
   flex-shrink: 0;
 }
 
@@ -208,34 +186,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-/* Sur la photo : contrôles clairs */
-.header--over-hero:not(.header--scrolled) .header-link:hover,
-.header--over-hero:not(.header--scrolled) .header-icon-btn:hover,
-.header--over-hero:not(.header--scrolled) .header-btn-outline:hover,
-.header--over-hero:not(.header--scrolled) .header-user-trigger:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.header--over-hero:not(.header--scrolled) .header-btn-outline,
-.header--over-hero:not(.header--scrolled) .header-user-group,
-.header--over-hero:not(.header--scrolled) .header-user-trigger {
-  border-color: rgba(245, 247, 243, 0.5);
-}
-
-.header--over-hero:not(.header--scrolled) .header-btn-outline:hover,
-.header--over-hero:not(.header--scrolled) .header-user-trigger:hover {
-  border-color: #f5f7f3;
-}
-
-.header--over-hero:not(.header--scrolled) .header-icon-btn-user {
-  background: rgba(255, 255, 255, 0.16);
-  color: #f5f7f3;
-}
-
-.header--over-hero:not(.header--scrolled) :focus-visible {
-  outline-color: #f5f7f3;
 }
 
 /* --- Menu déroulant -------------------------------------------------------- */
@@ -298,9 +248,13 @@
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .header-link {
     display: none;
+  }
+
+  .header-nav {
+    justify-content: flex-end;
   }
 }
 
@@ -314,6 +268,7 @@
   }
 
   .header-login-btn,
+  .header-menu-btn span,
   .header-user-name {
     display: none;
   }

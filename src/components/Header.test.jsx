@@ -114,7 +114,7 @@ describe("Header — visitor", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     const m = within(menu());
     expect(m.getByRole("link", { name: "Carte" })).toHaveAttribute("href", "/carte");
-    expect(m.getByRole("link", { name: "Passer en mode hôte" })).toHaveAttribute("href", "/host");
+    expect(m.getByRole("link", { name: "Louer mon logement" })).toHaveAttribute("href", "/host");
     expect(m.queryByRole("link", { name: "Profil" })).not.toBeInTheDocument();
     fireEvent.click(m.getByRole("button", { name: "Connexion" }));
     expect(auth.openAuth).toHaveBeenCalledTimes(1);

@@ -5,7 +5,8 @@ import { api, isApiUnreachable } from "../api/client";
 import { listings as mockListings } from "../data/listings";
 import BookingWidget from "../components/booking/BookingWidget";
 import ReviewsSection from "../components/booking/ReviewsSection";
-import Icon, { StarIcon } from "../components/Icons";
+import Icon from "../components/Icons";
+import { formatRating } from "../utils/format";
 import CategoryIcon from "../components/CategoryIcons";
 import EmptyState from "../components/EmptyState";
 import { PropertySkeleton } from "../components/Skeleton";
@@ -16,7 +17,7 @@ import "./PropertyDetails.css";
 
 const PropertyDetails = () => {
   const { id } = useParams();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [property, setProperty] = useState(null);
   const [isDemo, setIsDemo] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -91,16 +92,14 @@ const PropertyDetails = () => {
 
   const ratingContent = isDemo ? (
     <span className="property-details-rating" title={t("common.demoRating")}>
-      <StarIcon size={15} />
-      <span>{rating ?? "—"}</span>
+      <span>{rating != null ? formatRating(rating, language) : "—"}</span>
       <span className="property-details-rating-hint">{t("common.demoRatingShort")}</span>
     </span>
   ) : (
     <span className="property-details-rating">
-      <StarIcon size={15} />
       <span>
         {rating != null && reviewCount > 0
-          ? `${Number(rating).toFixed(1)} · ${reviewCount} ${reviewsWord}`
+          ? `${formatRating(rating, language)} · ${reviewCount} ${reviewsWord}`
           : t("reviews.new")}
       </span>
     </span>
@@ -109,30 +108,32 @@ const PropertyDetails = () => {
   return (
     <main className="property-details">
       <div className="property-details-inner">
-        <Link to="/" className="property-details-back">
-          <Icon name="arrowLeft" size={18} />
-          <span>{t("ui.property.back")}</span>
-        </Link>
+        <div className="property-details-band">
+          <Link to="/" className="property-details-back">
+            <Icon name="arrowLeft" size={18} />
+            <span>{t("ui.property.back")}</span>
+          </Link>
 
-        <header className="property-details-header">
-          <h1 className="property-details-title">{title}</h1>
-          <div className="property-details-meta">
-            {ratingContent}
-            <span className="property-details-location">
-              <Icon name="pin" size={16} />
-              <span>{location}</span>
-            </span>
-            {!isDemo && (
-              <span
-                className={`property-details-mode${instant ? " property-details-mode--instant" : ""}`}
-                title={instant ? t("listing.instantBookHint") : t("listing.onRequestHint")}
-              >
-                <Icon name={instant ? "bolt" : "clock"} size={16} />
-                <span>{instant ? t("listing.instantBook") : t("listing.onRequest")}</span>
+          <header className="property-details-header">
+            <h1 className="property-details-title">{title}</h1>
+            <div className="property-details-meta">
+              {ratingContent}
+              <span className="property-details-location">
+                <Icon name="pin" size={16} />
+                <span>{location}</span>
               </span>
-            )}
-          </div>
-        </header>
+              {!isDemo && (
+                <span
+                  className={`property-details-mode${instant ? " property-details-mode--instant" : ""}`}
+                  title={instant ? t("listing.instantBookHint") : t("listing.onRequestHint")}
+                >
+                  <Icon name={instant ? "bolt" : "clock"} size={16} />
+                  <span>{instant ? t("listing.instantBook") : t("listing.onRequest")}</span>
+                </span>
+              )}
+            </div>
+          </header>
+        </div>
 
         <PhotoGallery images={sortedImages(property)} title={title} />
 

@@ -9,26 +9,26 @@
   color-scheme: light;
 
   /* Surfaces */
-  --color-bg: #f4f4f2;
+  --color-bg: #e8f2eb;
   --color-surface: #ffffff;
-  --color-surface-2: #eaeae7;
-  --color-surface-3: #dededa;
+  --color-surface-2: #d8e8de;
+  --color-surface-3: #c5dacd;
   --color-overlay: rgba(9, 15, 13, 0.56);
 
   /* Texte */
-  --color-text: #17110d;
-  --color-text-muted: #57504a;
-  --color-text-subtle: #655d57;
+  --color-text: #0c1f17;
+  --color-text-muted: #3d5147;
+  --color-text-subtle: #4d6157;
   --color-text-inverse: #f5f7f3;
 
   /* Traits */
-  --color-border: #d9d8d4;
-  --color-border-strong: #857d77;
+  --color-border: #bcd2c4;
+  --color-border-strong: #5d766a;
 
   /* Marque */
   --color-primary: #006a4e;
   --color-primary-hover: #00523c;
-  --color-primary-soft: #d9ece4;
+  --color-primary-soft: #cfe6d9;
   --color-on-primary: #ffffff;
   --color-accent-warm: #d21034;
   /* Couleurs du drapeau togolais, fixes dans les deux thèmes (accueil, logo, prix, pied de page). */
@@ -55,8 +55,8 @@
   --color-accent-hover: var(--color-primary-hover);
 
   /* Squelettes */
-  --skeleton-base: #e5e5e1;
-  --skeleton-shine: #f1f1ee;
+  --skeleton-base: #d3e4d9;
+  --skeleton-shine: #e0ede5;
 
   /* Typographie — polices Google uniquement après consentement ;
      sinon pile système (Segoe UI Variable / SF Pro / Helvetica). */
@@ -94,7 +94,7 @@
   --gutter: clamp(16px, 4vw, 40px);
   --page-max: 1320px;
 
-  /* Rayons : contrôles en pilule, champs 10 px, cartes 16 px */
+  /* Rayons : angles nets partout, photos sans rayon */
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -121,23 +121,23 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #12100f;
-    --color-surface: #1c1917;
-    --color-surface-2: #26221f;
-    --color-surface-3: #302b27;
+    --color-bg: #05241a;
+    --color-surface: #0a3527;
+    --color-surface-2: #114534;
+    --color-surface-3: #1a5641;
     --color-overlay: rgba(0, 0, 0, 0.66);
-    --color-text: #f0edea;
-    --color-text-muted: #b5aea8;
-    --color-text-subtle: #9a928b;
-    --color-text-inverse: #12100f;
-    --color-border: #332e2a;
-    --color-border-strong: #7d756e;
-    --color-primary: #4fbf93;
-    --color-primary-hover: #6dd2a9;
-    --color-primary-soft: #183a2d;
-    --color-on-primary: #04251a;
+    --color-text: #f1f8f4;
+    --color-text-muted: #b4cdc0;
+    --color-text-subtle: #97b3a5;
+    --color-text-inverse: #05241a;
+    --color-border: #1e5441;
+    --color-border-strong: #75998a;
+    --color-primary: #ffce00;
+    --color-primary-hover: #ffdf57;
+    --color-primary-soft: #1a5641;
+    --color-on-primary: #101512;
     --color-accent-warm: #ff7387;
-    --color-focus: #6dd2a9;
+    --color-focus: #ffce00;
     --color-success-bg: #133022;
     --color-success-text: #8fd9ae;
     --color-warning-bg: #33280f;
@@ -145,8 +145,8 @@
     --color-danger: #f28b7f;
     --color-danger-bg: #3a1714;
     --color-danger-text: #f5a39a;
-    --skeleton-base: #26221f;
-    --skeleton-shine: #332e2a;
+    --skeleton-base: #0f4030;
+    --skeleton-shine: #185340;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -155,23 +155,23 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #12100f;
-  --color-surface: #1c1917;
-  --color-surface-2: #26221f;
-  --color-surface-3: #302b27;
+  --color-bg: #05241a;
+  --color-surface: #0a3527;
+  --color-surface-2: #114534;
+  --color-surface-3: #1a5641;
   --color-overlay: rgba(0, 0, 0, 0.66);
-  --color-text: #f0edea;
-  --color-text-muted: #b5aea8;
-  --color-text-subtle: #9a928b;
-  --color-text-inverse: #12100f;
-  --color-border: #332e2a;
-  --color-border-strong: #7d756e;
-  --color-primary: #4fbf93;
-  --color-primary-hover: #6dd2a9;
-  --color-primary-soft: #183a2d;
-  --color-on-primary: #04251a;
+  --color-text: #f1f8f4;
+  --color-text-muted: #b4cdc0;
+  --color-text-subtle: #97b3a5;
+  --color-text-inverse: #05241a;
+  --color-border: #1e5441;
+  --color-border-strong: #75998a;
+  --color-primary: #ffce00;
+  --color-primary-hover: #ffdf57;
+  --color-primary-soft: #1a5641;
+  --color-on-primary: #101512;
   --color-accent-warm: #ff7387;
-  --color-focus: #6dd2a9;
+  --color-focus: #ffce00;
   --color-success-bg: #133022;
   --color-success-text: #8fd9ae;
   --color-warning-bg: #33280f;
@@ -179,8 +179,8 @@
   --color-danger: #f28b7f;
   --color-danger-bg: #3a1714;
   --color-danger-text: #f5a39a;
-  --skeleton-base: #26221f;
-  --skeleton-shine: #332e2a;
+  --skeleton-base: #0f4030;
+  --skeleton-shine: #185340;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.4);

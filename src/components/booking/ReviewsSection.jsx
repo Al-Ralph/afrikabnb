@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useLanguage } from "../../context/LanguageContext";
 import { api } from "../../api/client";
-import { formatDay } from "../../utils/format";
+import { formatDay, formatRating } from "../../utils/format";
 import { StarIcon } from "../Icons";
 import { ListSkeleton } from "../Skeleton";
 import "./ReviewsSection.css";
@@ -72,8 +72,7 @@ const ReviewsSection = ({ listingId }) => {
   return (
     <section className="reviews" aria-labelledby="reviews-title">
       <h2 id="reviews-title" className="reviews-title">
-        {average != null && total > 0 && <StarIcon size={18} />}
-        {average != null && total > 0 ? `${Number(average).toFixed(1)} · ` : ""}
+        {average != null && total > 0 ? `${formatRating(average, language)} · ` : ""}
         {total} {total > 1 ? t("reviews.reviewsPlural") : t("reviews.reviewSingular")}
       </h2>
       {status === "loading" && (

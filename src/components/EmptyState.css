@@ -9,32 +9,18 @@
 }
 
 .empty-state-art {
-  position: relative;
   display: grid;
   place-items: center;
   width: 96px;
   height: 96px;
   margin-bottom: var(--space-2);
-  border-radius: 50%;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-}
-
-/* Anneau décalé : rappel discret du soleil sur la lagune. */
-.empty-state-ring {
-  position: absolute;
-  inset: -10px;
-  border-radius: 50%;
-  border: 1.5px solid var(--color-primary-soft);
+  background: var(--color-togo-yellow);
+  color: var(--color-ink);
 }
 
 .empty-state--danger .empty-state-art {
   background: var(--color-danger-bg);
   color: var(--color-danger-text);
-}
-
-.empty-state--danger .empty-state-ring {
-  border-color: var(--color-danger-bg);
 }
 
 .empty-state-title {
@@ -70,10 +56,6 @@
 .empty-state--compact .empty-state-art {
   width: 64px;
   height: 64px;
-}
-
-.empty-state--compact .empty-state-ring {
-  inset: -7px;
 }
 
 .empty-state--compact .empty-state-title {

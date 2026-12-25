@@ -24,7 +24,7 @@ vi.mock("../api/client", async () => {
   return { ...actual, api: { getListings: vi.fn() } };
 });
 
-vi.mock("../components/Hero", () => ({ default: () => <div>Hero</div> }));
+vi.mock("../components/Hero", () => ({ default: ({ children }) => <div>{children}</div> }));
 vi.mock("../components/Footer", () => ({ default: () => <footer>Footer</footer> }));
 
 // Barre de recherche simplifiée : modifie le brouillon puis applique la recherche.
