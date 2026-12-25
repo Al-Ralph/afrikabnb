@@ -13,7 +13,6 @@ const Footer = () => {
       <div className="footer-inner">
         <div className="footer-grid">
           <div className="footer-col footer-brand">
-            <p className="footer-wordmark">AfrikaBnB</p>
             <p className="footer-desc">{t("footer.description")}</p>
             <p className="footer-demo-note">{t("footer.demoNote")}</p>
           </div>
@@ -44,6 +43,12 @@ const Footer = () => {
             </ul>
           </nav>
         </div>
+        {/* Le nom revient en pleine largeur, ajusté par textLength : jamais de retour à la ligne. */}
+        <svg className="footer-wordmark" viewBox="0 0 1000 190" role="img" aria-label="AfrikaBnB">
+          <text x="0" y="160" textLength="1000" lengthAdjust="spacingAndGlyphs">
+            afrikabnb
+          </text>
+        </svg>
         <div className="footer-bottom">
           <p className="footer-copyright">{t("footer.copyright")}</p>
         </div>

@@ -1,8 +1,8 @@
-/* Pied de page : aplat « lagune de nuit » dans les deux thèmes, écho de la photo d'accueil. */
+/* Pied de page : aplat encre dans les deux thèmes, le nom en pleine largeur (identité « Woezon »). */
 .footer {
-  --footer-bg: #0f2a22;
-  --footer-text: #eef3ef;
-  --footer-muted: #b3c6bc;
+  --footer-bg: var(--color-ink);
+  --footer-text: #f4f4f2;
+  --footer-muted: #c4c4c0;
   flex-shrink: 0;
   margin-top: auto;
   padding: var(--space-8) var(--gutter) var(--space-5);
@@ -10,18 +10,8 @@
   color: var(--footer-text);
 }
 
-:root[data-theme="dark"] .footer {
-  --footer-bg: #0a1d17;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .footer {
-    --footer-bg: #0a1d17;
-  }
-}
-
 .footer-inner {
-  max-width: var(--page-max);
+  max-width: calc(var(--page-max) - 2 * var(--gutter));
   margin: 0 auto;
 }
 
@@ -37,13 +27,19 @@
 }
 
 .footer-wordmark {
-  margin: 0 0 var(--space-4);
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--space-6) 0 var(--space-5);
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: var(--tracking-display);
-  color: var(--footer-text);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  fill: var(--color-laterite-light);
+}
+
+/* Unités du viewBox (1000 × 190) : textLength ajuste ensuite la chasse à la largeur exacte. */
+.footer-wordmark text {
+  font-size: 205px;
 }
 
 .footer-desc {
@@ -101,17 +97,16 @@
 }
 
 .footer :focus-visible {
-  outline-color: #9ee3c3;
+  outline-color: #f2a27e;
 }
 
 .footer ::selection {
-  background: #9ee3c3;
-  color: #0f2a22;
+  background: #f2a27e;
+  color: var(--color-ink);
 }
 
 .footer-bottom {
-  padding-top: var(--space-5);
-  box-shadow: inset 0 1px 0 rgba(238, 243, 239, 0.14);
+  padding-top: 0;
 }
 
 .footer-copyright {

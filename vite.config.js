@@ -5,7 +5,7 @@ import { VitePWA } from "vite-plugin-pwa";
 // Backend Express en développement (remplace le "proxy" de Create React App).
 const API_TARGET = "http://localhost:4000";
 
-const BRAND_COLOR = "#0b5d46";
+const BRAND_COLOR = "#a8401c";
 
 // Requête GET anonyme vers l'API publique des annonces (jamais d'en-tête Authorization :
 // les réponses authentifiées ne sont pas mises en cache).
@@ -31,7 +31,7 @@ export default defineConfig({
         scope: "/",
         display: "standalone",
         theme_color: BRAND_COLOR,
-        background_color: "#dcebe3",
+        background_color: BRAND_COLOR,
         icons: [
           { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
           { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

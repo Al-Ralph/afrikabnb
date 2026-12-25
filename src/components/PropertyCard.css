@@ -1,4 +1,4 @@
-/* Carte d'annonce : la photo porte la carte, pas de boîte ni d'ombre au repos. */
+/* Carte d'annonce : photo carrée à angles vifs, comme celle de l'accueil ; ni boîte ni ombre. */
 .property-card {
   position: relative;
   color: var(--color-text);
@@ -8,7 +8,6 @@
   display: block;
   color: inherit;
   text-decoration: none;
-  border-radius: var(--radius-md);
 }
 
 .property-card-link:hover {
@@ -18,9 +17,8 @@
 
 .property-card-image-wrap {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--radius-md);
   background: var(--color-surface-2);
 }
 
@@ -105,8 +103,10 @@
 }
 
 .property-card-price strong {
-  font-size: var(--text-base);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
   font-variant-numeric: tabular-nums;
   color: var(--color-text);
 }
@@ -124,9 +124,8 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #121a17;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  background: #fff;
+  color: var(--color-ink);
   transition: transform var(--dur) var(--ease-out), color var(--dur) var(--ease-std);
 }
 
@@ -175,13 +174,13 @@
 }
 
 /* --- Mini-carrousel de photos (annonces à plusieurs photos) ------------------- */
-/* Calque de la taille de la photo (4:3) : flèches et points au-dessus du lien. */
+/* Calque de la taille de la photo (carrée) : flèches et points au-dessus du lien. */
 .property-card-photos {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   pointer-events: none;
 }
 
@@ -196,9 +195,8 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #121a17;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  background: #fff;
+  color: var(--color-ink);
   opacity: 0;
   pointer-events: auto;
   transform: translateY(-50%);

@@ -1,6 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#dcebe3"/>
-  <ellipse cx="256" cy="418" rx="70" ry="12" fill="#0b5d46" opacity=".18"/>
-  <path d="M256 408C256 408 140 300 140 220a116 116 0 0 1 232 0c0 80-116 188-116 188z" fill="#0b5d46"/>
-  <path d="M220 256l36-82 36 82M234 230h44" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="512" height="512" fill="#a8401c"/>
+  <g transform="translate(0 0) scale(1)"><clipPath id="g"><path d="M0 0h256v512H0z"/></clipPath><g fill="none" stroke="#fff" stroke-width="64"><circle cx="256" cy="262" r="92"/><path d="M348 138v248"/></g><g clip-path="url(#g)" fill="none" stroke="#17110d" stroke-width="64"><circle cx="256" cy="262" r="92"/></g></g>
 </svg>

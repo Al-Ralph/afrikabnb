@@ -1,6 +1,6 @@
 /* ==========================================================================
    AfrikaBnB — design tokens (voir DESIGN.md)
-   Direction « Lagune » : vert lagune de Lomé, sable, latérite en touche.
+   Direction « Woezon » : latérite et encre pour la marque, vert lagune pour l'action.
    Thème clair par défaut ; sombre via prefers-color-scheme ou data-theme
    (posé avant le rendu par le script inline de index.html).
    ========================================================================== */
@@ -9,21 +9,21 @@
   color-scheme: light;
 
   /* Surfaces */
-  --color-bg: #f3f4f0;
+  --color-bg: #f4f4f2;
   --color-surface: #ffffff;
-  --color-surface-2: #e9ece6;
-  --color-surface-3: #dde2da;
+  --color-surface-2: #eaeae7;
+  --color-surface-3: #dededa;
   --color-overlay: rgba(9, 15, 13, 0.56);
 
   /* Texte */
-  --color-text: #121a17;
-  --color-text-muted: #4e5a54;
-  --color-text-subtle: #5f6b65;
+  --color-text: #17110d;
+  --color-text-muted: #57504a;
+  --color-text-subtle: #655d57;
   --color-text-inverse: #f5f7f3;
 
   /* Traits */
-  --color-border: #d5dad3;
-  --color-border-strong: #7f8a84;
+  --color-border: #d9d8d4;
+  --color-border-strong: #857d77;
 
   /* Marque */
   --color-primary: #0b5d46;
@@ -31,6 +31,10 @@
   --color-primary-soft: #dcebe3;
   --color-on-primary: #ffffff;
   --color-accent-warm: #b5461e;
+  /* Identité « Woezon » : aplat latérite et encre, fixes dans les deux thèmes (accueil, pied de page). */
+  --color-laterite: #a8401c;
+  --color-ink: #17110d;
+  --color-laterite-light: #e0683c;
   --color-focus: #0b5d46;
 
   /* États */
@@ -47,8 +51,8 @@
   --color-accent-hover: var(--color-primary-hover);
 
   /* Squelettes */
-  --skeleton-base: #e4e8e1;
-  --skeleton-shine: #f1f3ee;
+  --skeleton-base: #e5e5e1;
+  --skeleton-shine: #f1f1ee;
 
   /* Typographie — polices Google uniquement après consentement ;
      sinon pile système (Segoe UI Variable / SF Pro / Helvetica). */
@@ -113,17 +117,17 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #0d1210;
-    --color-surface: #141b18;
-    --color-surface-2: #1b2420;
-    --color-surface-3: #243029;
+    --color-bg: #12100f;
+    --color-surface: #1c1917;
+    --color-surface-2: #26221f;
+    --color-surface-3: #302b27;
     --color-overlay: rgba(0, 0, 0, 0.66);
-    --color-text: #e8ede9;
-    --color-text-muted: #a9b4ae;
-    --color-text-subtle: #8c9892;
-    --color-text-inverse: #0d1210;
-    --color-border: #26312c;
-    --color-border-strong: #6b7973;
+    --color-text: #f0edea;
+    --color-text-muted: #b5aea8;
+    --color-text-subtle: #9a928b;
+    --color-text-inverse: #12100f;
+    --color-border: #332e2a;
+    --color-border-strong: #7d756e;
     --color-primary: #4fbf93;
     --color-primary-hover: #6dd2a9;
     --color-primary-soft: #183a2d;
@@ -137,8 +141,8 @@
     --color-danger: #f28b7f;
     --color-danger-bg: #3a1714;
     --color-danger-text: #f5a39a;
-    --skeleton-base: #1d2622;
-    --skeleton-shine: #26312c;
+    --skeleton-base: #26221f;
+    --skeleton-shine: #332e2a;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -147,17 +151,17 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #0d1210;
-  --color-surface: #141b18;
-  --color-surface-2: #1b2420;
-  --color-surface-3: #243029;
+  --color-bg: #12100f;
+  --color-surface: #1c1917;
+  --color-surface-2: #26221f;
+  --color-surface-3: #302b27;
   --color-overlay: rgba(0, 0, 0, 0.66);
-  --color-text: #e8ede9;
-  --color-text-muted: #a9b4ae;
-  --color-text-subtle: #8c9892;
-  --color-text-inverse: #0d1210;
-  --color-border: #26312c;
-  --color-border-strong: #6b7973;
+  --color-text: #f0edea;
+  --color-text-muted: #b5aea8;
+  --color-text-subtle: #9a928b;
+  --color-text-inverse: #12100f;
+  --color-border: #332e2a;
+  --color-border-strong: #7d756e;
   --color-primary: #4fbf93;
   --color-primary-hover: #6dd2a9;
   --color-primary-soft: #183a2d;
@@ -171,8 +175,8 @@
   --color-danger: #f28b7f;
   --color-danger-bg: #3a1714;
   --color-danger-text: #f5a39a;
-  --skeleton-base: #1d2622;
-  --skeleton-shine: #26312c;
+  --skeleton-base: #26221f;
+  --skeleton-shine: #332e2a;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 14px 36px -12px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.4);

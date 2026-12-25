@@ -8,9 +8,12 @@ import ThemeToggle from "./ThemeToggle";
 import AuthModal from "./AuthModal";
 import "./Header.css";
 
-const LocationIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="header-logo-icon">
-    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+// Le « a » traversé par la photo : moitié encre, moitié blanc (même tracé que public/icon.svg).
+const LogoMark = () => (
+  <svg viewBox="0 0 512 512" fill="none" strokeWidth="64" className="header-logo-icon">
+    <path className="header-logo-ground" d="M0 0h512v512H0z" />
+    <path className="header-logo-left" d="M256 170a92 92 0 0 0 0 184" />
+    <path className="header-logo-right" d="M256 170a92 92 0 0 1 0 184M348 138v248" />
   </svg>
 );
 
@@ -135,9 +138,9 @@ const Header = () => {
         <div className="header-inner">
           <Link to="/" className="header-logo" aria-label="AfrikaBnB — accueil">
             <span className="header-logo-icon-wrap" aria-hidden="true">
-              <LocationIcon />
+              <LogoMark />
             </span>
-            <span className="header-logo-text">AfrikaBnB</span>
+            <span className="header-logo-text">afrikabnb</span>
           </Link>
           <nav className="header-nav" aria-label="Navigation principale">
             <Link to="/host" className="header-link">{t("header.becomeHost")}</Link>
